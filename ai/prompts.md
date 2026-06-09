@@ -8,7 +8,7 @@ Tool/Model: Codex
 
 Agent Role: Implementation Agent  
 
-Related Commit: not committed yet
+Related Commit: 18af803 (HEAD -> master) [AI-Implementation] implement basic model classes
 
 
 

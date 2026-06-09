@@ -1,0 +1,117 @@
+# Plan for Honor of Kings Information Management System
+
+## 1. Project Goal
+The goal is to create a management system to record the players, heroes, equipments, teams and match records for the game Honor of King. I also want to add functions like competition simulation, searching, reporting, player account and visual interface.
+
+## 2. Requirement Analysis
+player: 
+account can be created, removed, and changed.
+data can be accessed, including match record, win rate, rank.
+
+hero: 
+hero can be created and improved for balance competition environment.
+data can be accessed, including health, energy, attack power, name.
+
+equipment:
+equipment can be created, changed, improved, and removed.
+data can be searched for.
+attribute value can be search for.
+can be used by hero.
+
+team:
+team can be created, changed and dissolved.
+including player account, winning rate and match records.
+
+## 3. Java Concepts Used
+class, inheritance, association, aggregation, composition, interface, polymorphism, encapsulation, collection, enumeration.
+## 4. Class Design
+Person
+Player
+Admin
+Hero
+Equipment
+Team
+MatchRecord
+## 5. UML Draft
+Person class
+- id
+- name
+- password
+- gender
++ getID()
++ getName()
++ getGender()
+
+Player extends Person
+- level
+- winRate
+- team
+- inventory
++ addHero()
++ display()
+
+Admin extends Person
++ display()
+
+Hero
+- heroId
+- name
+- heroType
+- attack
+- defense
+- health
++ addEquipment()
++ displayHeroDetails()
+
+Equipment
+- equipmentId
+- name
+- equipmentType
+- attackBonus
+- defenseBonus
+- healthBonus
+- usageCount
++ increaseUsage()
++ displayEquipmentInfo()
+
+Team
+- teamId
+- teamName
+- totalMatches
+- wins
++ addPlayer()
+
+
+## 6. Data Design
+3 teams
+at least 10 players
+at least 15 heroes
+at least 20 equipment items
+at least 10 match records
+
+## 7. AI Usage Plan
+I will mainly use ChatGPT and codex
+
+## 8. Prompt Strategy
+Each record will include:
+
+time
+tool/model
+agent role
+actual prompt
+summary of AI response
+my decision
+related Git commit hash
+
+## 9. Development Timeline
+create project structure
+make a plan
+
+
+## 10. Testing Plan
+test at least 10 times by human and let AI test it for at least 100 times
+
+## 11. Risk Analysis
+bugs
+
+## 12. Final Reflection Placeholder

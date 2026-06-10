@@ -1,15 +1,17 @@
 import service.GameDataManager;
-import service.PlayerService;
+import service.TeamService;
 
 public class Main {
     public static void main(String[] args) {
         GameDataManager manager = new GameDataManager();
-        PlayerService playerService = new PlayerService(manager);
+        TeamService teamService = new TeamService(manager);
 
         System.out.println("Honor of Kings Information Management System");
-        System.out.println("PlayerService test started.");
+        System.out.println("TeamService test started.");
         System.out.println();
 
-        System.out.println(playerService.getPlayerReport(playerService.findPlayerByName("Liu Yan")));
+        System.out.println(teamService.getTeamReport(teamService.findTeamById("T001")));
+        System.out.println();
+        System.out.println(teamService.getTeamReport(teamService.findTeamByName("Phoenix Guard")));
     }
 }

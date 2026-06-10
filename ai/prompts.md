@@ -492,3 +492,73 @@ I chose usage count as the ranking formula because it can be calculated from the
 I compiled the project myself after Codex finished.
 
 I manually tested the equipment statistics report and confirmed that equipment items were ranked by usage count.
+
+---
+
+## Prompt 09
+
+**Time:** 2026-06-10 20:07  
+**Tool/Model:** Codex  
+**Agent Role:** Implementation Agent  
+**Related Commit:** 731be91 [AI-Implementation] implement MatchService for match history
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only implement src/service/MatchService.java.
+
+Goal:
+Implement match history lookup and match report features.
+
+Requirements:
+- Use the existing GameDataManager.
+- Use the existing MatchRecord, Player, Team, and Hero classes.
+- Do not implement menu yet.
+- Do not implement authentication, file I/O, leaderboard, equipment statistics, or admin management yet.
+- Do not rewrite existing model classes unless absolutely necessary.
+- Use existing getters in MatchRecord, Player, Team, and Hero.
+- If some information is not available in the current model, display only the available information and add a clear message.
+
+Provide methods:
+- getMatchesByPlayerId(String playerId)
+- getMatchesByPlayerName(String playerName)
+- getMatchesByTeamId(String teamId)
+- getMatchesByTeamName(String teamName)
+- getMatchReport(MatchRecord match)
+- getPlayerMatchHistoryReport(String playerId)
+- getTeamMatchHistoryReport(String teamId)
+
+The match history report should display available information such as:
+- match ID
+- date if available
+- teams or participants
+- opponent if it can be determined
+- result if available
+- heroes picked if available
+
+Handle null, missing player, missing team, and empty match history in a beginner-friendly way.
+
+Keep the code simple and readable.
+
+Do not put match history logic into Main.java.
+
+Explain what you changed.
+
+### AI Response Summary
+
+Codex implemented `MatchService.java`.
+
+It added methods to search match history by player ID, player name, team ID, and team name.
+
+It also added methods to generate match reports and match history reports using the existing `MatchRecord`, `Player`, `Team`, and `Hero` classes.
+
+### My Decision
+
+I accepted this implementation because it supports the required Match History feature and keeps match filtering logic inside `MatchService`.
+
+I compiled the project myself after Codex finished.
+
+I manually tested match history using temporary calls in `Main.java`.
+
+If some match details are missing from the report, it is because the current `MatchRecord` model does not expose those fields yet. I will refine this later if needed.

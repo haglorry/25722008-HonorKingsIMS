@@ -108,3 +108,64 @@ However, when I ran the program, I found a runtime error caused by an invalid eq
 The equipment list has 20 items, so the valid indexes are 0 to 19, but Codex used index 20.
 
 I decided to fix this bug myself instead of asking Codex to rewrite the whole file.
+
+
+---
+
+## Prompt 03
+
+**Time:** 2026-06-10 xx:xx  
+**Tool/Model:** Codex  
+**Agent Role:** Implementation Agent  
+**Related Commit:** e9c5fa0 [AI-Implementation] implement GameDataManager
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only implement `src/service/GameDataManager.java`.
+
+Goal:
+Create a central class to store and manage the system data created by `DataInitializer`.
+
+Requirements:
+
+- Use the existing model classes in `src/model`.
+- Use the existing `DataInitializer` class in `src/util`.
+- Store `ArrayList<Player>`, `ArrayList<Admin>`, `ArrayList<Hero>`, `ArrayList<Equipment>`, `ArrayList<Team>`, and `ArrayList<MatchRecord>`.
+- Provide a constructor that loads the initial sample data from `DataInitializer`.
+- Provide getters for all lists.
+- Provide simple add methods for `Player`, `Hero`, `Equipment`, `Team`, and `MatchRecord`.
+- Handle duplicate IDs in a beginner-friendly way. If the ID already exists, do not add the object and return false.
+- Provide simple find methods:
+    - `findPlayerById`
+    - `findPlayerByName`
+    - `findTeamById`
+    - `findTeamByName`
+    - `findHeroByName`
+    - `findEquipmentById`
+- Do not implement menu, authentication, file I/O, ranking, or advanced features yet.
+- Do not put data management logic into `Main.java`.
+- Keep the code beginner-friendly and explain what you changed.
+
+### AI Response Summary
+
+Codex implemented `GameDataManager.java` as a central data manager.
+
+It stored players, admins, heroes, equipment, teams, and match records in `ArrayList` collections.
+
+It loaded initial sample data from `DataInitializer`.
+
+It also added getter methods, add methods, duplicate ID checks, and simple find methods.
+
+### My Decision
+
+I accepted this implementation because it keeps data management outside `Main.java`.
+
+When I compiled the project, I found that `Main.java` called `getEquipmentList()`, but `GameDataManager` did not include that method.
+
+I manually added the missing `getEquipmentList()` getter to `GameDataManager.java`.
+
+After that, I compiled and ran the project successfully. The program displayed 12 players, 16 heroes, 20 equipment items, 3 teams, and 10 match records.
+
+I also tested `findHeroByName("Diao Chan")`, and it returned the correct hero.

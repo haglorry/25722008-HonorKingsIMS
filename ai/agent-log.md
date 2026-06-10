@@ -9,6 +9,9 @@ For the initial dataset, Codex implemented `DataInitializer.java` and created 20
 For data management, Codex implemented `GameDataManager.java` as a central data manager. It stores players, admins, heroes, equipment, teams, and match records, and provides getters, add methods, duplicate ID checks, and simple find methods.
 For player lookup, Codex implemented `PlayerService.java` with methods to find players by ID or name and generate a simple player report.
 For team overview, Codex implemented `TeamService.java` with methods to find teams by ID or name, calculate average level, find the top player, and generate a team report.
+For hero details, Codex implemented `HeroService.java` with methods to find heroes by name, list players who own the hero, and generate a hero details report.
+
+
 Human decision:
 I limited Codex to small implementation tasks instead of asking it to write the full project.
 
@@ -28,6 +31,7 @@ Related commits:
 - e9c5fa0 [AI-Implementation] implement GameDataManager
 - fc92a83 [AI-Implementation] implement PlayerService for player lookup
 - 53a78a8 [AI-Implementation] implement TeamService for team overview
+- 909646d [AI-Implementation] implement HeroService for hero details
 
 ## Testing / Reviewer Agent
 

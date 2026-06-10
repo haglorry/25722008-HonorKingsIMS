@@ -316,3 +316,100 @@ The team overview logic is inside `TeamService`, not directly inside `Main.java`
 The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
 
 Total matches and win rate are not displayed yet because the current `Team` model does not fully expose those values. This will be improved later when match history and leaderboard features are refined.
+
+---
+
+## Test 05: HeroService Hero Details
+
+### Function Tested
+
+`HeroService` hero lookup by name and hero detail report generation.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+Test data:
+
+```text
+Search by name: Diao Chan
+Search by name: Arthur
+```
+
+The temporary `Main.java` file was changed to call `HeroService` methods for testing hero lookup by name.
+
+### Expected Output
+
+The program should display hero information, including:
+
+* hero ID
+* hero name
+* hero type
+* base stats
+* compatible equipment
+* players who own this hero
+
+The program should not crash when generating the hero report.
+
+### Actual Output
+
+The program displayed:
+
+```text
+Honor of Kings Information Management System
+HeroService test started.
+
+Hero Report
+ID: H002
+Name: Diao Chan
+Type: MAGE
+Base stats:
+- Attack: 90
+- Defense: 40
+Compatible equipment:
+- E004 - Magic Staff (MAGIC, price: 450)
+- E005 - Arcane Wand (MAGIC, price: 680)
+- E010 - Jungle Knife (JUNGLE, price: 350)
+- E014 - Ice Scepter (MAGIC, price: 840)
+Players who own this hero:
+- P002 - Lin Hao (level: 18)
+- P012 - Ma Jun (level: 14)
+
+
+Hero Report
+ID: H001
+Name: Arthur
+Type: WARRIOR
+Base stats:
+- Attack: 78
+- Defense: 72
+Compatible equipment:
+- E001 - Iron Sword (ATTACK, price: 250)
+- E002 - Battle Axe (ATTACK, price: 400)
+- E009 - Mystic Boots (MOVEMENT, price: 320)
+- E019 - Stone Plate (DEFENSE, price: 950)
+Players who own this hero:
+- P001 - Chen Yu (level: 12)
+- P011 - Zhou Ning (level: 23)
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+`HeroService` successfully found existing heroes by name and generated readable hero detail reports.
+
+The report displayed hero ID, hero name, hero type, base stats, compatible equipment, and players who own the hero.
+
+The hero detail logic is inside `HeroService`, not directly inside `Main.java`.
+
+The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
+
+Health is not displayed yet because the current `Hero` model does not appear to expose a health getter. This can be improved later if the hero model is refined.
+

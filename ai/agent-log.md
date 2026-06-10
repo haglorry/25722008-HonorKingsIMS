@@ -22,7 +22,7 @@ I reviewed the changed files and compiled the model classes before committing.
 
 Related commits:
 
-\- Replace this with the commit hash for: \[AI-Implementation] implement basic model classes
+- 18af803 [AI-Implementation] implement basic model classes
 
 ## Implementation Agent
 
@@ -49,3 +49,4 @@ I fixed the invalid indexes manually.
 
 Related commits:
 - ac8672b [Fix] fix equipment index out of bounds in DataInitializer
+- 3ae47c2 [Test] record initial data loading test

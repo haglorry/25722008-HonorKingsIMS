@@ -179,7 +179,7 @@ I also tested `findHeroByName("Diao Chan")`, and it returned the correct hero.
 **Time:** 2026-06-10 11:01
 **Tool/Model:** Codex
 **Agent Role:** Architect Agent
-**Related Commit:** not committed yet
+**Related Commit:** 4d179d2 [AI-Architect] review project structure before service implementation
 
 ### My Prompt
 

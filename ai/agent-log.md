@@ -66,4 +66,4 @@ I also decided to define model rules later for features such as login, equipment
 
 Related commits:
 
-not committed yet [AI-Architect] review project structure before service implementation
+4d179d2 [AI-Architect] review project structure before service implementation

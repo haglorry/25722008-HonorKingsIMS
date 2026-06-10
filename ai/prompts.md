@@ -298,3 +298,64 @@ I compiled the project myself after Codex finished.
 I also tested `PlayerService` using an existing sample player from `DataInitializer`.
 
 I noticed that win rate is still missing from the report because the current `Player` class does not provide a win-rate field or getter. I will fix this later when refining the `Player` model and leaderboard-related features.
+
+---
+
+## Prompt 06
+
+**Time:** 2026-06-10 xx:xx  
+**Tool/Model:** Codex  
+**Agent Role:** Implementation Agent  
+**Related Commit:** 53a78a8 [AI-Implementation] implement TeamService for team overview
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only implement src/service/TeamService.java.
+
+Goal:
+Implement team overview and team report features.
+
+Requirements:
+- Use the existing GameDataManager.
+- Use the existing Team and Player classes.
+- Do not implement menu yet.
+- Do not implement authentication, ranking, file I/O, match history, or admin management yet.
+- Provide methods:
+  - findTeamById(String id)
+  - findTeamByName(String name)
+  - calculateAverageLevel(Team team)
+  - getTopPlayer(Team team)
+  - getTeamReport(Team team)
+- The team report should display:
+  - team ID and team name
+  - all members
+  - average level
+  - total matches if the Team class has it
+  - win rate if the Team class has it
+  - top player based on level
+- Handle null or missing teams in a beginner-friendly way.
+- Keep the code simple and readable.
+- Do not put team overview logic into Main.java.
+- Explain what you changed.
+
+### AI Response Summary
+
+Codex implemented `TeamService.java`.
+
+It added `findTeamById(String id)`, `findTeamByName(String name)`, average level calculation, top-player calculation, and `getTeamReport(Team team)`.
+
+The report displays team ID, team name, members, average level, optional total matches and win rate if the `Team` class has those getters, and the top player.
+
+Codex also added beginner-friendly handling for null teams and empty member lists.
+
+### My Decision
+
+I accepted this implementation because it supports the required Team Overview feature and keeps team logic outside `Main.java`.
+
+I compiled the project myself after Codex finished.
+
+I manually tested `TeamService` using existing sample teams from `DataInitializer`.
+
+If total matches or win rate are missing from the report, I will improve the `Team` model later when implementing match history and leaderboard features.

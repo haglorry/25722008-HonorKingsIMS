@@ -8,7 +8,7 @@ For the model layer, Codex created `Person`, `Player`, `Admin`, `Hero`, `Equipme
 For the initial dataset, Codex implemented `DataInitializer.java` and created 20 equipment items, 16 heroes, 12 players, 3 teams, and 10 match records.
 For data management, Codex implemented `GameDataManager.java` as a central data manager. It stores players, admins, heroes, equipment, teams, and match records, and provides getters, add methods, duplicate ID checks, and simple find methods.
 For player lookup, Codex implemented `PlayerService.java` with methods to find players by ID or name and generate a simple player report.
-
+For team overview, Codex implemented `TeamService.java` with methods to find teams by ID or name, calculate average level, find the top player, and generate a team report.
 Human decision:
 I limited Codex to small implementation tasks instead of asking it to write the full project.
 
@@ -27,6 +27,7 @@ Related commits:
 - 70863a4 [AI-Implementation] implement initial sample data
 - e9c5fa0 [AI-Implementation] implement GameDataManager
 - fc92a83 [AI-Implementation] implement PlayerService for player lookup
+- 53a78a8 [AI-Implementation] implement TeamService for team overview
 
 ## Testing / Reviewer Agent
 
@@ -45,7 +46,7 @@ Related commits:
 - 3ae47c2 [Test] record initial data loading test
 - 641ac02 [Test] record PlayerService lookup tests
 
-Architect Agent
+## Architect Agent
 
 Main contribution:
 The Architect Agent reviewed my current project structure before I implemented more service features.
@@ -66,5 +67,5 @@ I also decided to define model rules later for features such as login, equipment
 
 Related commits:
 
-4d179d2 [AI-Architect] review project structure before service implementation
-e1bc099 [Human] change plan after architect review
+- 4d179d2 [AI-Architect] review project structure before service implementation
+- e1bc099 [Human] change plan after architect review

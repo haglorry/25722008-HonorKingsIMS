@@ -227,3 +227,5 @@ The player lookup logic is inside `PlayerService`, not directly inside `Main.jav
 The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
 
 The report does not display win rate yet because the current `Player` class does not expose a win-rate field or getter. This will be improved later when refining the `Player` model and leaderboard-related features.
+
+or win rate are not displayed, it is because the current Team model does not fully expose those values yet. This will be improved later when match history and leaderboard features are refined.

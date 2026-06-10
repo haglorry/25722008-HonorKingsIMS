@@ -3,24 +3,31 @@
 ## Implementation Agent
 
 Main contribution:
-Codex implemented the basic model layer and the initial sample dataset.
+Codex implemented the basic model layer, the initial sample dataset, and `GameDataManager`.
 
 For the model layer, Codex created `Person`, `Player`, `Admin`, `Hero`, `Equipment`, `Team`, `MatchRecord`, and the required enums.
 
 For the initial dataset, Codex implemented `DataInitializer.java` and created 20 equipment items, 16 heroes, 12 players, 3 teams, and 10 match records.
 
+For data management, Codex implemented `GameDataManager.java` as a central data manager. It stores players, admins, heroes, equipment, teams, and match records, and provides getters, add methods, duplicate ID checks, and simple find methods.
+
 Human decision:
-I limited the AI tasks to small implementation steps.
+I limited Codex to small implementation tasks instead of asking it to write the full project.
 
 First, I asked Codex to implement only the model classes. I did not allow Codex to implement menu, login, file I/O, search, ranking, or advanced features at that stage.
 
 Second, I asked Codex to implement only the initial sample dataset in `DataInitializer.java`.
 
-I reviewed the changed files and compiled the code before committing.
+Third, I asked Codex to implement only `GameDataManager.java`.
+
+I reviewed the changed files and compiled the code after each Codex task.
+
+For `GameDataManager`, I found during compilation that `Main.java` called `getEquipmentList()`, but `GameDataManager` did not include that getter. I manually added `getEquipmentList()` and recompiled successfully.
 
 Related commits:
 - 18af803 [AI-Implementation] implement basic model classes
 - 70863a4 [AI-Implementation] implement initial sample data
+- e9c5fa0 [AI-Implementation] implement GameDataManager
 
 ## Testing / Reviewer Agent
 

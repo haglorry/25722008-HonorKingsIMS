@@ -1,17 +1,17 @@
 import service.GameDataManager;
-import service.MatchService;
+import service.LeaderboardService;
 
 public class Main {
     public static void main(String[] args) {
         GameDataManager manager = new GameDataManager();
-        MatchService matchService = new MatchService(manager);
+        LeaderboardService leaderboardService = new LeaderboardService(manager);
 
         System.out.println("Honor of Kings Information Management System");
-        System.out.println("MatchService test started.");
+        System.out.println("LeaderboardService test started.");
         System.out.println();
 
-        System.out.println(matchService.getPlayerMatchHistoryReport("P001"));
+        System.out.println(leaderboardService.getPlayerLeaderboardReport());
         System.out.println();
-        System.out.println(matchService.getTeamMatchHistoryReport("T001"));
+        System.out.println(leaderboardService.getTeamLeaderboardReport());
     }
 }

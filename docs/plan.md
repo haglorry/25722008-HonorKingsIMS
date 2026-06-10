@@ -1,4 +1,4 @@
-# Plan for Honor of Kings Information Management System
+##### Plan for Honor of Kings Information Management System
 
 ## 1. Project Goal
 The goal is to create a management system to record the players, heroes, equipments, teams and match records for the game Honor of King. I also want to add functions like competition simulation, searching, reporting, player account and visual interface.
@@ -116,6 +116,7 @@ bugs
 
 ## 12. Final Reflection Placeholder
 
+##### Improved Plan
 After the Architect Agent reviewed the current project structure, 
 I decided to replan my work
 i will make a final main file as a menu.
@@ -128,3 +129,20 @@ EquipmentService for defining equipment attribute value,
 MatchService for recording match
 LeaderboardService for player and team
 then i want to use one or two service interface to address visual login function and admin data management.
+
+##### Plan for leaderboard
+I decide to define the leaderboard service by myself.
+Having seen AI-generated plan and instruction, I will simulate the implementation.
+I plan to set a few functions for the leaderboard:
+for player:
+1, ranking with level;
+2, ranking with win rate;
+3, ranking with the number of competitions.
+for team:
+1, ranking with average level;
+2, ranking with win rate;
+3, ranking with the number of competitions.
+
+If two players or two teams have same data, then the rank will depend on letters of name in the alphabetical order.
+
+the win rate is expected to be made as a member of class Player and class Team;

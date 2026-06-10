@@ -115,3 +115,16 @@ test at least 10 times by human and let AI test it for at least 100 times
 bugs
 
 ## 12. Final Reflection Placeholder
+
+After the Architect Agent reviewed the current project structure, 
+I decided to replan my work
+i will make a final main file as a menu.
+i will make temporary main file to test the program.
+based on what i have made, 
+i decide to make 
+PlayerService for player lookup,
+TeamService for team calculation, and information service,
+EquipmentService for defining equipment attribute value,
+MatchService for recording match
+LeaderboardService for player and team
+then i want to use one or two service interface to address visual login function and admin data management.

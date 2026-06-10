@@ -413,3 +413,85 @@ The temporary `Main.java` file was only used to test this feature. The final `Ma
 
 Health is not displayed yet because the current `Hero` model does not appear to expose a health getter. This can be improved later if the hero model is refined.
 
+---
+
+## Test 06: EquipmentService Equipment Statistics
+
+### Function Tested
+
+`EquipmentService` equipment statistics and ranking by usage count.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+The temporary `Main.java` file was changed to call `EquipmentService.getEquipmentStatisticsReport()` for testing.
+
+### Ranking Formula
+
+Equipment usage count = number of heroes whose compatible equipment list contains this equipment.
+
+### Ranking Rule
+
+Equipment with a higher usage count is ranked first.
+
+If two equipment items have the same usage count, they are sorted alphabetically by equipment name.
+
+### Expected Output
+
+The program should display an equipment statistics report containing:
+
+* equipment ID
+* equipment name
+* equipment type
+* price
+* usage count
+
+The program should not crash when generating the equipment statistics report.
+
+### Actual Output
+
+The program displayed:
+
+```text
+Equipment Statistics Report
+Equipment list ranked by usage count:
+- ID: E002, Name: Battle Axe, Type: ATTACK, Price: 400, Usage count: 6
+- ID: E003, Name: Hunter Bow, Type: ATTACK, Price: 520, Usage count: 6
+- ID: E001, Name: Iron Sword, Type: ATTACK, Price: 250, Usage count: 6
+- ID: E018, Name: Phantom Dagger, Type: ATTACK, Price: 650, Usage count: 6
+- ID: E007, Name: Guardian Armor, Type: DEFENSE, Price: 720, Usage count: 4
+- ID: E010, Name: Jungle Knife, Type: JUNGLE, Price: 350, Usage count: 4
+- ID: E017, Name: Sun Amulet, Type: SUPPORT, Price: 460, Usage count: 4
+- ID: E020, Name: Wind Treads, Type: MOVEMENT, Price: 380, Usage count: 4
+- ID: E011, Name: Healing Pendant, Type: SUPPORT, Price: 280, Usage count: 3
+- ID: E019, Name: Stone Plate, Type: DEFENSE, Price: 950, Usage count: 3
+- ID: E008, Name: Swift Boots, Type: MOVEMENT, Price: 300, Usage count: 3
+- ID: E005, Name: Arcane Wand, Type: MAGIC, Price: 680, Usage count: 2
+- ID: E014, Name: Ice Scepter, Type: MAGIC, Price: 840, Usage count: 2
+- ID: E004, Name: Magic Staff, Type: MAGIC, Price: 450, Usage count: 2
+- ID: E009, Name: Mystic Boots, Type: MOVEMENT, Price: 320, Usage count: 2
+- ID: E016, Name: Nature Cloak, Type: DEFENSE, Price: 780, Usage count: 2
+- ID: E006, Name: Steel Shield, Type: DEFENSE, Price: 500, Usage count: 2
+- ID: E012, Name: Thunder Blade, Type: ATTACK, Price: 800, Usage count: 2
+- ID: E015, Name: Blood Spear, Type: ATTACK, Price: 900, Usage count: 1
+- ID: E013, Name: Fire Tome, Type: MAGIC, Price: 760, Usage count: 0
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+`EquipmentService` successfully generated an equipment statistics report.
+
+The equipment statistics logic is inside `EquipmentService`, not directly inside `Main.java`.
+
+The ranking formula is clearly defined as usage count based on hero-compatible equipment lists.
+
+The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.

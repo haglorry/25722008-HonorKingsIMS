@@ -234,3 +234,67 @@ I also accepted the advice that `Main.java` should only control the menu, receiv
 I will keep feature logic inside service classes instead of putting it directly into `Main.java`.
 
 The Architect Agent also noted that login, equipment statistics, and leaderboard may need small model decisions later. I will define those rules before implementing those features.
+
+
+---
+
+## Prompt 05
+
+**Time:** 2026-06-10 11.45  
+**Tool/Model:** Codex  
+**Agent Role:** Implementation Agent  
+**Related Commit:** fc92a83 [AI-Implementation] implement PlayerService for player lookup
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only implement src/service/PlayerService.java.
+
+Goal:
+Implement player lookup and player report features.
+
+Requirements:
+- Use the existing GameDataManager.
+- Use the existing Player, Hero, Equipment, and Team classes.
+- Do not implement menu yet.
+- Do not implement authentication, ranking, file I/O, match history, or admin management yet.
+- Provide methods:
+    - findPlayerById(String id)
+    - findPlayerByName(String name)
+    - getPlayerReport(Player player)
+- The player report should display:
+    - player ID and name
+    - team ID or team name if available
+    - level
+    - win rate if the Player class has it
+    - owned heroes
+    - each hero's compatible or equipped equipment
+- Handle null or missing players in a beginner-friendly way.
+- Keep the code simple and readable.
+- Do not put player lookup logic into Main.java.
+- Explain what you changed.
+
+### AI Response Summary
+
+Codex implemented `PlayerService.java`.
+
+It added `findPlayerById(String id)`, `findPlayerByName(String name)`, and `getPlayerReport(Player player)`.
+
+The service uses `GameDataManager` directly and keeps player lookup logic outside `Main.java`.
+
+It creates a simple text report with player information, team information, level, owned heroes, and each hero's compatible equipment.
+
+Codex also added beginner-friendly handling for missing players or missing teams.
+
+Codex noted that the current `Player` class does not expose a win-rate field or getter, so the player report does not display win rate yet.
+
+### My Decision
+
+I accepted the implementation because it completes the first version of the player lookup feature and keeps the logic inside `PlayerService`.
+
+I compiled the project myself after Codex finished.
+
+I also tested `PlayerService` using an existing sample player from `DataInitializer`.
+
+I noticed that win rate is still missing from the report because the current `Player` class does not provide a win-rate field or getter. I will fix this later when refining the `Player` model and leaderboard-related features.

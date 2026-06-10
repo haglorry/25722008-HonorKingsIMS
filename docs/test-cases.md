@@ -229,3 +229,90 @@ The temporary `Main.java` file was only used to test this feature. The final `Ma
 The report does not display win rate yet because the current `Player` class does not expose a win-rate field or getter. This will be improved later when refining the `Player` model and leaderboard-related features.
 
 or win rate are not displayed, it is because the current Team model does not fully expose those values yet. This will be improved later when match history and leaderboard features are refined.
+
+---
+
+## Test 04: TeamService Team Overview
+
+### Function Tested
+
+`TeamService` team lookup and team overview report generation.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+Test data:
+
+```text
+Search by ID: T001
+Search by name: Phoenix Guard
+```
+
+The temporary `Main.java` file was changed to call `TeamService` methods for testing team lookup by ID and name.
+
+### Expected Output
+
+The program should display team information, including:
+
+* team ID
+* team name
+* all members
+* average level
+* top player
+* total matches if available
+* win rate if available
+
+The program should not crash when generating the team report.
+
+### Actual Output
+
+The program displayed:
+
+```text
+Honor of Kings Information Management System
+TeamService test started.
+
+Team Report
+ID: T001
+Name: Dragon Squad
+Members:
+- P001 - Chen Yu (level: 12)
+- P002 - Lin Hao (level: 18)
+- P003 - Wang Lei (level: 22)
+- P004 - Zhao Ming (level: 15)
+Average level: 16.75
+Top player: P003 - Wang Lei (level: 22)
+
+
+Team Report
+ID: T002
+Name: Phoenix Guard
+Members:
+- P005 - Liu Yan (level: 20)
+- P006 - Sun Jie (level: 17)
+- P007 - Xu Feng (level: 19)
+- P008 - He Tao (level: 13)
+Average level: 17.25
+Top player: P005 - Liu Yan (level: 20)
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+`TeamService` successfully found teams by ID and name and generated readable team overview reports.
+
+The report displayed team ID, team name, all members, average level, and top player.
+
+The team overview logic is inside `TeamService`, not directly inside `Main.java`.
+
+The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
+
+Total matches and win rate are not displayed yet because the current `Team` model does not fully expose those values. This will be improved later when match history and leaderboard features are refined.

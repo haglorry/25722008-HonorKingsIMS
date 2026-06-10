@@ -1,16 +1,21 @@
-import util.DataInitializer;
+import service.GameDataManager;
 
 public class Main {
     public static void main(String[] args) {
+        GameDataManager manager = new GameDataManager();
+
         System.out.println("Honor of Kings Information Management System");
-        System.out.println("Project started successfully.");
+        System.out.println("GameDataManager test started.");
         System.out.println();
 
-        System.out.println("Initial data loaded successfully.");
-        System.out.println("Equipment count: " + DataInitializer.createSampleEquipment().size());
-        System.out.println("Hero count: " + DataInitializer.createSampleHeroes().size());
-        System.out.println("Player count: " + DataInitializer.createSamplePlayers().size());
-        System.out.println("Team count: " + DataInitializer.createSampleTeams().size());
-        System.out.println("Match record count: " + DataInitializer.createSampleMatches().size());
+        System.out.println("Players: " + manager.getPlayers().size());
+        System.out.println("Heroes: " + manager.getHeroes().size());
+        System.out.println("Equipment: " + manager.getEquipmentList().size());
+        System.out.println("Teams: " + manager.getTeams().size());
+        System.out.println("Match records: " + manager.getMatchRecords().size());
+
+        System.out.println();
+        System.out.println("Test search player: " + manager.findPlayerByName("Li Bai"));
+        System.out.println("Test search hero: " + manager.findHeroByName("Diao Chan"));
     }
 }

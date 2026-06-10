@@ -240,7 +240,7 @@ The Architect Agent also noted that login, equipment statistics, and leaderboard
 
 ## Prompt 05
 
-**Time:** 2026-06-10 11.45  
+**Time:** 2026-06-10 11：45  
 **Tool/Model:** Codex  
 **Agent Role:** Implementation Agent  
 **Related Commit:** fc92a83 [AI-Implementation] implement PlayerService for player lookup
@@ -303,7 +303,7 @@ I noticed that win rate is still missing from the report because the current `Pl
 
 ## Prompt 06
 
-**Time:** 2026-06-10 xx:xx  
+**Time:** 2026-06-10 15：35  
 **Tool/Model:** Codex  
 **Agent Role:** Implementation Agent  
 **Related Commit:** 53a78a8 [AI-Implementation] implement TeamService for team overview
@@ -359,3 +359,64 @@ I compiled the project myself after Codex finished.
 I manually tested `TeamService` using existing sample teams from `DataInitializer`.
 
 If total matches or win rate are missing from the report, I will improve the `Team` model later when implementing match history and leaderboard features.
+
+---
+
+## Prompt 07
+
+**Time:** 2026-06-10 15：55  
+**Tool/Model:** Codex  
+**Agent Role:** Implementation Agent  
+**Related Commit:** 909646d [AI-Implementation] implement HeroService for hero details
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only implement src/service/HeroService.java.
+
+Goal:
+Implement hero details and hero report features.
+
+Requirements:
+- Use the existing GameDataManager.
+- Use the existing Hero, Player, and Equipment classes.
+- Do not implement menu yet.
+- Do not implement authentication, ranking, file I/O, match history, leaderboard, or admin management yet.
+- Provide methods:
+  - findHeroByName(String name)
+  - getPlayersWhoOwnHero(String heroName)
+  - getHeroReport(Hero hero)
+- The hero report should display:
+  - hero ID
+  - hero name
+  - hero type
+  - base stats, such as attack, defense, and health if the Hero class has them
+  - compatible equipment
+  - players who own this hero
+- If the Hero class uses different field names, use the existing getters instead of creating unnecessary new fields.
+- Handle null or missing heroes in a beginner-friendly way.
+- Keep the code simple and readable.
+- Do not put hero details logic into Main.java.
+- Do not rewrite existing model classes unless absolutely necessary.
+- Explain what you changed.
+
+### AI Response Summary
+
+Codex implemented `HeroService.java`.
+
+It added methods to find a hero by name, find players who own a hero, and generate a hero report.
+
+The report displays hero information, base stats if available, compatible equipment, and players who own the hero.
+
+Codex also added beginner-friendly handling for missing heroes.
+
+### My Decision
+
+I accepted this implementation because it supports the required Hero Details feature and keeps hero lookup logic inside `HeroService`.
+
+I compiled the project myself after Codex finished.
+
+I manually tested `HeroService` using existing heroes from `DataInitializer`, such as `Diao Chan` and `Arthur`.
+
+I kept `Main.java` as a temporary test file only. The final `Main.java` will later become a console menu controller.

@@ -1,17 +1,15 @@
 import service.GameDataManager;
-import service.HeroService;
+import service.EquipmentService;
 
 public class Main {
     public static void main(String[] args) {
         GameDataManager manager = new GameDataManager();
-        HeroService heroService = new HeroService(manager);
+        EquipmentService equipmentService = new EquipmentService(manager);
 
         System.out.println("Honor of Kings Information Management System");
-        System.out.println("HeroService test started.");
+        System.out.println("EquipmentService test started.");
         System.out.println();
 
-        System.out.println(heroService.getHeroReport(heroService.findHeroByName("Diao Chan")));
-        System.out.println();
-        System.out.println(heroService.getHeroReport(heroService.findHeroByName("Arthur")));
+        System.out.println(equipmentService.getEquipmentStatisticsReport());
     }
 }

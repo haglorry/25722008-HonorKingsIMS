@@ -115,7 +115,7 @@ public class DataInitializer {
         heroList.add(hero11);
 
         Hero hero12 = new Hero("H012", "Cai Wenji", HeroType.SUPPORT, 45, 80);
-        addEquipment(hero12, equipmentList, 10, 16, 17, 20);
+        addEquipment(hero12, equipmentList, 10, 16, 17, 19);
         heroList.add(hero12);
 
         Hero hero13 = new Hero("H013", "Luban No.7", HeroType.MARKSMAN, 89, 30);
@@ -123,7 +123,7 @@ public class DataInitializer {
         heroList.add(hero13);
 
         Hero hero14 = new Hero("H014", "Yao", HeroType.SUPPORT, 42, 86);
-        addEquipment(hero14, equipmentList, 10, 16, 17, 20);
+        addEquipment(hero14, equipmentList, 10, 16, 17, 19);
         heroList.add(hero14);
 
         Hero hero15 = new Hero("H015", "Wukong", HeroType.ASSASSIN, 94, 48);

@@ -4,12 +4,10 @@
 
 Main contribution:
 Codex implemented the basic model layer, the initial sample dataset, and `GameDataManager`.
-
 For the model layer, Codex created `Person`, `Player`, `Admin`, `Hero`, `Equipment`, `Team`, `MatchRecord`, and the required enums.
-
 For the initial dataset, Codex implemented `DataInitializer.java` and created 20 equipment items, 16 heroes, 12 players, 3 teams, and 10 match records.
-
 For data management, Codex implemented `GameDataManager.java` as a central data manager. It stores players, admins, heroes, equipment, teams, and match records, and provides getters, add methods, duplicate ID checks, and simple find methods.
+For player lookup, Codex implemented `PlayerService.java` with methods to find players by ID or name and generate a simple player report.
 
 Human decision:
 I limited Codex to small implementation tasks instead of asking it to write the full project.
@@ -28,6 +26,7 @@ Related commits:
 - 18af803 [AI-Implementation] implement basic model classes
 - 70863a4 [AI-Implementation] implement initial sample data
 - e9c5fa0 [AI-Implementation] implement GameDataManager
+- fc92a83 [AI-Implementation] implement PlayerService for player lookup
 
 ## Testing / Reviewer Agent
 

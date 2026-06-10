@@ -118,3 +118,112 @@ During compilation, I found that `GameDataManager` did not have a `getEquipmentL
 I fixed this by adding `getEquipmentList()` to `GameDataManager.java`.
 
 The player search test returned `null`, which means the tested player name probably did not exist in the sample dataset. This was not a crash. I need to use an existing player name for later search testing.
+
+
+---
+
+## Test 03: PlayerService Player Lookup
+
+### Function Tested
+
+`PlayerService` player lookup by ID and name.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+Test data:
+
+```text
+P001
+Liu Yan
+```
+
+The temporary `Main.java` file was changed to call `PlayerService` methods for testing player lookup by ID and name.
+
+### Expected Output
+
+The program should display player information, including:
+
+* player ID
+* player name
+* team information
+* level
+* owned heroes
+* each hero's compatible equipment
+
+The program should not crash when generating the player report.
+
+### Actual Output 1
+
+The program displayed:
+
+```text
+Honor of Kings Information Management System
+PlayerService test started.
+
+Player Report
+ID: P001
+Name: Chen Yu
+Team: T001 - Dragon Squad
+Level: 12
+Owned heroes:
+- H001 - Arthur (WARRIOR)
+  Compatible equipment:
+  - E001 - Iron Sword (ATTACK, price: 250)
+  - E002 - Battle Axe (ATTACK, price: 400)
+  - E009 - Mystic Boots (MOVEMENT, price: 320)
+  - E019 - Stone Plate (DEFENSE, price: 950)
+- H004 - Hou Yi (MARKSMAN)
+  Compatible equipment:
+  - E002 - Battle Axe (ATTACK, price: 400)
+  - E003 - Hunter Bow (ATTACK, price: 520)
+  - E008 - Swift Boots (MOVEMENT, price: 300)
+  - E012 - Thunder Blade (ATTACK, price: 800)
+```
+
+### Actual Output 2
+
+The program displayed:
+
+```text
+Honor of Kings Information Management System
+PlayerService test started.
+
+Player Report
+ID: P005
+Name: Liu Yan
+Team: T002 - Phoenix Guard
+Level: 20
+Owned heroes:
+- H007 - Sun Shangxiang (MARKSMAN)
+  Compatible equipment:
+  - E002 - Battle Axe (ATTACK, price: 400)
+  - E003 - Hunter Bow (ATTACK, price: 520)
+  - E008 - Swift Boots (MOVEMENT, price: 300)
+  - E015 - Blood Spear (ATTACK, price: 900)
+- H013 - Luban No.7 (MARKSMAN)
+  Compatible equipment:
+  - E002 - Battle Axe (ATTACK, price: 400)
+  - E003 - Hunter Bow (ATTACK, price: 520)
+  - E008 - Swift Boots (MOVEMENT, price: 300)
+  - E012 - Thunder Blade (ATTACK, price: 800)
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+`PlayerService` successfully found existing players and generated readable player reports.
+
+The player lookup logic is inside `PlayerService`, not directly inside `Main.java`.
+
+The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
+
+The report does not display win rate yet because the current `Player` class does not expose a win-rate field or getter. This will be improved later when refining the `Player` model and leaderboard-related features.

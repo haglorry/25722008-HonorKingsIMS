@@ -43,6 +43,7 @@ I fixed the invalid indexes manually and ran `Main.java` again to confirm that t
 Related commits:
 - ac8672b [Fix] fix equipment index out of bounds in DataInitializer
 - 3ae47c2 [Test] record initial data loading test
+- 
 
 Architect Agent
 

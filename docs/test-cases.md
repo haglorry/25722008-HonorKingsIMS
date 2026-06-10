@@ -495,3 +495,90 @@ The equipment statistics logic is inside `EquipmentService`, not directly inside
 The ranking formula is clearly defined as usage count based on hero-compatible equipment lists.
 
 The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
+
+---
+
+## Test 07: MatchService Match History
+
+### Function Tested
+
+`MatchService` match history lookup by player and team.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+Test data:
+
+```text
+Player ID: P001
+Team ID: T001
+```
+
+The temporary `Main.java` file was changed to call `MatchService` methods for testing player match history and team match history.
+
+### Expected Output
+
+The program should display match history information, including:
+
+* match ID
+* date
+* teams
+* opponent
+* result
+* participants
+* hero pick information if available
+
+The program should not crash when generating player or team match history reports.
+
+### Actual Output
+
+The program displayed a player match history report for `P001 - Chen Yu` and a team match history report for `T001 - Dragon Squad`.
+
+Example output:
+
+```text
+Honor of Kings Information Management System
+MatchService test started.
+
+Player Match History Report
+Player: P001 - Chen Yu
+Team: T001 - Dragon Squad
+Matches:
+- Match ID: M001
+  Date: 2026-05-31
+  Teams: T001 - Dragon Squad vs T002 - Phoenix Guard
+  Opponent: T002 - Phoenix Guard
+  Result: TEAM_A_WIN
+  Participants:
+  - Team A: P001 - Chen Yu, P002 - Lin Hao, P003 - Wang Lei, P004 - Zhao Ming
+  - Team B: P005 - Liu Yan, P006 - Sun Jie, P007 - Xu Feng, P008 - He Tao
+  Heroes picked: Not available in the current match model.
+  Player owned heroes (not match picks):
+  - Team A: P001 - Chen Yu: H001 - Arthur, H004 - Hou Yi; P002 - Lin Hao: H002 - Diao Chan, H011 - Lian Po
+  - Team B: P005 - Liu Yan: H007 - Sun Shangxiang, H013 - Luban No.7; P006 - Sun Jie: H008 - Zhao Yun, H016 - Lu Bu
+```
+
+The report also displayed more matches for `P001`, including `M003`, `M004`, `M005`, `M007`, `M009`, and `M010`.
+
+The team match history report for `T001 - Dragon Squad` also displayed the related matches and their opponents, results, participants, and available hero information.
+
+### Result
+
+Pass.
+
+### Notes
+
+`MatchService` successfully generated match history reports for both a player and a team.
+
+The match history logic is inside `MatchService`, not directly inside `Main.java`.
+
+The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
+
+The current `MatchRecord` model does not store actual hero picks. Therefore, the report clearly states that hero picks are not available and shows player-owned heroes separately as “not match picks.”
+
+This is acceptable at this stage because the program should not invent match pick data that is not stored in the model.

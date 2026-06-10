@@ -11,7 +11,7 @@ For player lookup, Codex implemented `PlayerService.java` with methods to find p
 For team overview, Codex implemented `TeamService.java` with methods to find teams by ID or name, calculate average level, find the top player, and generate a team report.
 For hero details, Codex implemented `HeroService.java` with methods to find heroes by name, list players who own the hero, and generate a hero details report.
 For equipment statistics, Codex implemented `EquipmentService.java` with methods to calculate equipment usage count, rank equipment by usage count, and generate an equipment statistics report.
-
+For match history, Codex implemented `MatchService.java` with methods to find matches by player or team and generate player/team match history reports.
 
 Human decision:
 I limited Codex to small implementation tasks instead of asking it to write the full project.
@@ -34,6 +34,7 @@ Related commits:
 - 53a78a8 [AI-Implementation] implement TeamService for team overview
 - 909646d [AI-Implementation] implement HeroService for hero details
 - 5e462f9 [AI-Implementation] implement EquipmentService Statistics
+- 731be91 [AI-Implementation] implement MatchService for match history
 
 ## Testing / Reviewer Agent
 

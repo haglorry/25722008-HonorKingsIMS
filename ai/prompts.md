@@ -420,3 +420,75 @@ I compiled the project myself after Codex finished.
 I manually tested `HeroService` using existing heroes from `DataInitializer`, such as `Diao Chan` and `Arthur`.
 
 I kept `Main.java` as a temporary test file only. The final `Main.java` will later become a console menu controller.
+
+---
+
+## Prompt 08
+
+**Time:** 2026-06-10 17:43
+**Tool/Model:** Codex
+**Agent Role:** Implementation Agent
+**Related Commit:** 5e462f9 [AI-Implementation] implement EquipmentService Statistics
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only implement src/service/EquipmentService.java.
+
+Goal:
+Implement equipment statistics and equipment report features.
+
+Requirements:
+
+* Use the existing GameDataManager.
+* Use the existing Equipment and Hero classes.
+* Do not implement menu yet.
+* Do not implement authentication, file I/O, match history, leaderboard, or admin management yet.
+* Provide methods:
+
+  * getEquipmentUsageCount(Equipment equipment)
+  * getEquipmentUsageCountById(String equipmentId)
+  * getEquipmentStatisticsReport()
+  * getEquipmentReport(Equipment equipment)
+  * rankEquipmentByUsageCount()
+* Usage count formula:
+  Equipment usage count = number of heroes whose compatible equipment list contains this equipment.
+* Ranking rule:
+  Higher usage count comes first.
+  If two equipment items have the same usage count, sort by equipment name alphabetically.
+* The equipment statistics report should display:
+
+  * equipment ID
+  * equipment name
+  * equipment type
+  * price if available
+  * usage count
+* Handle null or missing equipment in a beginner-friendly way.
+* Keep the code simple and readable.
+* Do not put equipment statistics logic into Main.java.
+* Do not rewrite existing model classes unless absolutely necessary.
+* Explain what you changed.
+
+### AI Response Summary
+
+Codex implemented `EquipmentService.java`.
+
+It added equipment usage counting by checking how many heroes list each equipment item as compatible equipment.
+
+It also added lookup by equipment ID, single-equipment reports, equipment statistics reports, and ranking by usage count.
+
+The ranking rule is:
+higher usage count comes first; if two equipment items have the same usage count, equipment is sorted alphabetically by name.
+
+Codex also added beginner-friendly handling for null equipment, missing IDs, empty data, and unavailable price.
+
+### My Decision
+
+I accepted this implementation because it supports the required Equipment Statistics feature.
+
+I chose usage count as the ranking formula because it can be calculated from the current hero-equipment compatibility data without adding new fields.
+
+I compiled the project myself after Codex finished.
+
+I manually tested the equipment statistics report and confirmed that equipment items were ranked by usage count.

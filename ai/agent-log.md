@@ -67,3 +67,4 @@ I also decided to define model rules later for features such as login, equipment
 Related commits:
 
 4d179d2 [AI-Architect] review project structure before service implementation
+e1bc099 [Human] change plan after architect review

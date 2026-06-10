@@ -562,3 +562,112 @@ I compiled the project myself after Codex finished.
 I manually tested match history using temporary calls in `Main.java`.
 
 If some match details are missing from the report, it is because the current `MatchRecord` model does not expose those fields yet. I will refine this later if needed.
+
+---
+
+## Prompt 10
+
+**Time:** 2026-06-10 21:05
+**Tool/Model:** Codex
+**Agent Role:** Implementation Agent
+**Related Commit:** 70559ca [AI-Implementation] implement LeaderboardService
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please implement `src/service/LeaderboardService.java`.
+
+Goal:
+Implement player and team leaderboard features based on my human-defined ranking rules.
+
+Background:
+I decided the leaderboard rules myself after reviewing the coursework requirements and the current project structure.
+
+The leaderboard should support both player ranking and team ranking.
+
+Player leaderboard should support:
+
+1. Ranking players by level.
+2. Ranking players by win rate.
+3. Ranking players by number of matches.
+
+Team leaderboard should support:
+
+1. Ranking teams by average level.
+2. Ranking teams by win rate.
+3. Ranking teams by number of matches.
+
+Tie handling:
+If two players or two teams have the same ranking value, sort them by name in alphabetical order.
+
+Win rate design:
+I want win rate to be stored as a member field in both `Player` and `Team` if this can be done cleanly with the current model structure.
+
+However:
+
+* Do not rewrite the whole project.
+* Do not make large unnecessary changes to existing model classes.
+* If adding `winRate` to `Player` and `Team` is necessary, add it in a beginner-friendly way with private fields, getters, setters, and constructor updates if needed.
+* If constructor changes affect `DataInitializer`, update only the necessary sample data.
+* Keep the changes small and easy to explain.
+
+Requirements:
+
+* Use the existing `GameDataManager`.
+* Use the existing `Player`, `Team`, and `MatchRecord` classes.
+* Do not implement menu yet.
+* Do not implement authentication, file I/O, admin management, or data editing yet.
+* Do not put leaderboard logic into `Main.java`.
+
+Please provide methods such as:
+
+* `getPlayersByLevel(int limit)`
+* `getPlayersByWinRate(int limit)`
+* `getPlayersByMatchCount(int limit)`
+* `getTeamsByAverageLevel(int limit)`
+* `getTeamsByWinRate(int limit)`
+* `getTeamsByMatchCount(int limit)`
+* `getPlayerLeaderboardReport()`
+* `getTeamLeaderboardReport()`
+
+The reports should display:
+
+* rank number
+* player or team ID
+* player or team name
+* level or average level
+* win rate
+* match count
+
+Handle null data, empty lists, and missing values in a beginner-friendly way.
+
+Keep the code simple and readable.
+
+Explain what you changed and explain whether you needed to modify `Player`, `Team`, or `DataInitializer`.
+
+### AI Response Summary
+
+Codex implemented `LeaderboardService.java`.
+
+It added player leaderboard methods for ranking by level, win rate, and number of matches.
+
+It also added team leaderboard methods for ranking by average level, win rate, and number of matches.
+
+Codex added simple `winRate` support to `Player.java` and `Team.java` using private fields, getters, setters, and `toString()` output.
+
+Codex said `DataInitializer` did not need changes because the existing constructors still work.
+
+Codex also stated that `NOT_PLAYED` matches are ignored for win rate and match count, draws count as matches but not wins, and ties are handled by alphabetical order of names.
+
+### My Decision
+
+I accepted this implementation because leaderboard is a required coursework feature and my human-defined ranking rules were followed.
+
+I accepted the small model changes to `Player.java` and `Team.java` because win rate is needed for player and team leaderboard reports.
+
+I compiled the project myself after Codex finished.
+
+I will manually test the leaderboard reports using temporary calls in `Main.java`.
+
+I will keep leaderboard logic inside `LeaderboardService` instead of putting it directly into `Main.java`.

@@ -114,7 +114,7 @@ I decided to fix this bug myself instead of asking Codex to rewrite the whole fi
 
 ## Prompt 03
 
-**Time:** 2026-06-10 xx:xx  
+**Time:** 2026-06-10 10:30  
 **Tool/Model:** Codex  
 **Agent Role:** Implementation Agent  
 **Related Commit:** e9c5fa0 [AI-Implementation] implement GameDataManager
@@ -169,3 +169,68 @@ I manually added the missing `getEquipmentList()` getter to `GameDataManager.jav
 After that, I compiled and ran the project successfully. The program displayed 12 players, 16 heroes, 20 equipment items, 3 teams, and 10 match records.
 
 I also tested `findHeroByName("Diao Chan")`, and it returned the correct hero.
+
+
+
+---
+
+## Prompt 04
+
+**Time:** 2026-06-10 11:01
+**Tool/Model:** Codex
+**Agent Role:** Architect Agent
+**Related Commit:** not committed yet
+
+### My Prompt
+
+You are my Java Architect Agent.
+
+Please review my current project structure before I implement the next features.
+
+Current completed parts:
+
+* model classes: Person, Player, Admin, Hero, Equipment, Team, MatchRecord, enums
+* DataInitializer with sample data
+* GameDataManager with lists, getters, add methods, duplicate ID checks, and simple find methods
+
+Coursework required features:
+
+* player lookup
+* team overview
+* hero details
+* equipment statistics
+* match history
+* leaderboard
+* admin/player login
+* data management
+
+Please do not write code.
+Please give me:
+
+1. Whether my current order is reasonable.
+2. Which service class I should implement next.
+3. Which features should not be placed in Main.java.
+4. A beginner-friendly implementation order for the remaining features.
+
+### AI Response Summary
+
+The Architect Agent reviewed the project structure and said the current order was reasonable:
+
+model classes -> DataInitializer -> GameDataManager -> service classes -> Main menu.
+
+It suggested implementing `PlayerService` next because player lookup is one of the simplest required features and `GameDataManager` already has `findPlayerById` and `findPlayerByName`.
+
+The Architect Agent also warned that feature logic such as player lookup, team overview, hero details, equipment statistics, match history, leaderboard, login validation, and data management rules should not be placed directly in `Main.java`.
+
+It recommended the following remaining order:
+`PlayerService`, `TeamService`, `HeroService`, `EquipmentService`, `MatchService`, `LeaderboardService`, `AuthService`, `ManagementService`, and finally improving `Main.java` as a menu controller.
+
+### My Decision
+
+I accepted the Architect Agent's advice to implement `PlayerService` next.
+
+I also accepted the advice that `Main.java` should only control the menu, receive user input, call service classes, and print results.
+
+I will keep feature logic inside service classes instead of putting it directly into `Main.java`.
+
+The Architect Agent also noted that login, equipment statistics, and leaderboard may need small model decisions later. I will define those rules before implementing those features.

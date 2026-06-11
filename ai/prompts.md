@@ -1244,3 +1244,134 @@ No service logic, menu code, model classes, file I/O, or database code was chang
 I accepted this fix because the coursework requires each team to have at least 5 players and each player to own at least 3 heroes.
 I checked the updated dataset counts and confirmed that the project still compiles.
 This fix was necessary for meeting the minimum dataset requirements before final submission.
+
+---
+
+## Prompt 18
+
+**Time:** 2026-06-11 15:23
+**Tool/Model:** Codex
+**Agent Role:** Implementation Agent
+**Related Commit:** 6f9499b [AI-Implementation] add Reportable interface to service reports
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please add one meaningful Java interface to satisfy the coursework OOP design requirement.
+
+Goal:
+Add a simple `Reportable<T>` interface and connect it to existing report services.
+
+Background:
+The coursework requires the project to demonstrate meaningful use of Java interfaces.
+My current project already has several service classes that generate text reports, such as:
+
+* `PlayerService`
+* `TeamService`
+* `HeroService`
+* `EquipmentService`
+
+Therefore, I want to add a simple and meaningful interface for report generation instead of adding an artificial or unused interface.
+
+Requirements:
+
+* Create `src/service/Reportable.java`.
+* The interface should declare:
+
+```java
+String getReport(T item);
+```
+
+* Make `PlayerService` implement `Reportable<Player>`.
+* Make `TeamService` implement `Reportable<Team>`.
+* Make `HeroService` implement `Reportable<Hero>`.
+* Make `EquipmentService` implement `Reportable<Equipment>`.
+
+Each service should implement `getReport(T item)` by delegating to its existing report method:
+
+* `PlayerService.getReport(Player player)` should call `getPlayerReport(player)`.
+* `TeamService.getReport(Team team)` should call `getTeamReport(team)`.
+* `HeroService.getReport(Hero hero)` should call `getHeroReport(hero)`.
+* `EquipmentService.getReport(Equipment equipment)` should call `getEquipmentReport(equipment)`.
+
+Important restrictions:
+
+* Do not rewrite existing report logic.
+* Do not change `Main.java` unless absolutely necessary.
+* Do not change model classes.
+* Do not change the current menu.
+* Do not add unrelated new features.
+* Keep the code beginner-friendly.
+* Make sure the project still compiles.
+
+After making the change, explain exactly:
+
+1. What files you changed.
+2. How the interface is used.
+3. Why this interface is meaningful for the current project.
+4. Whether any existing report logic was changed.
+
+### AI Response Summary
+
+Codex added the `Reportable<T>` interface and connected it to the existing report services.
+
+Changed files:
+
+* `src/service/Reportable.java`
+* `src/service/PlayerService.java`
+* `src/service/TeamService.java`
+* `src/service/HeroService.java`
+* `src/service/EquipmentService.java`
+
+Codex created `Reportable.java` with the method:
+
+```java
+String getReport(T item);
+```
+
+Codex then updated the report service classes:
+
+* `PlayerService` now implements `Reportable<Player>`.
+* `TeamService` now implements `Reportable<Team>`.
+* `HeroService` now implements `Reportable<Hero>`.
+* `EquipmentService` now implements `Reportable<Equipment>`.
+
+Each service implements `getReport(...)` by delegating to its existing report method:
+
+* `PlayerService.getReport(player)` calls `getPlayerReport(player)`.
+* `TeamService.getReport(team)` calls `getTeamReport(team)`.
+* `HeroService.getReport(hero)` calls `getHeroReport(hero)`.
+* `EquipmentService.getReport(equipment)` calls `getEquipmentReport(equipment)`.
+
+Codex did not rewrite existing report logic.
+
+Codex did not modify `Main.java` or any model classes.
+
+Codex also confirmed that the project compiles successfully after adding the interface.
+
+### My Decision
+
+I accepted this implementation because the coursework requires at least one meaningful Java interface, and `Reportable<T>` fits the current project design naturally.
+
+I chose this interface because several service classes already generate reports. This means the interface is not artificial; it represents a real shared behavior in the project.
+
+I also accepted the implementation because it was a small and safe change. It did not rewrite report logic, did not change model classes, and did not affect the final menu.
+
+After Codex finished, I compiled the project myself using:
+
+```powershell
+javac -d out src\Main.java src\model\*.java src\util\*.java src\service\*.java
+```
+
+The project compiled successfully.
+
+This change improves the Java OOP design evidence by showing meaningful use of:
+
+* interface
+* generics
+* polymorphism
+* service abstraction
+* code reuse through delegation
+
+I will mention this interface in `plan.md`, `README.md`, and `reflection.md` as part of the Java concepts used in the project.

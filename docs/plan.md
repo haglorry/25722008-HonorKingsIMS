@@ -146,3 +146,13 @@ for team:
 If two players or two teams have same data, then the rank will depend on letters of name in the alphabetical order.
 
 the win rate is expected to be made as a member of class Player and class Team;
+
+
+##### Plan for authentication 
+I decide to define the authentication service myself.
+It has two part, which are admin and player.
+The admin should make an account and set password. The password is needed to access admin account, then it can get access to data management.
+Player should make an account and set password. After entering password, player can log in and have access to public information.
+
+The AI agent can not rewrite the whole project.
+It can only create AuthenticationService under src directory.

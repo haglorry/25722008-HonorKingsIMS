@@ -1001,3 +1001,76 @@ I manually tested key menu flows, including failed login, player lookup, team ov
 The temporary testing version of `Main.java` has now been replaced by the final menu controller.
 
 I also checked that business logic remains inside service classes instead of being moved directly into `Main.java`.
+
+---
+
+## Prompt 14
+
+**Time:** 2026-06-11 11:43
+**Tool/Model:** Codex
+**Agent Role:** Architect Agent
+**Related Commit:** not committed yet
+
+### My Prompt
+
+You are my Architect Agent.
+
+Please review my final Java project architecture before submission.
+
+Current structure:
+
+* model classes for Person, Player, Admin, Hero, Equipment, Team, MatchRecord, and enums
+* service classes for GameDataManager, PlayerService, TeamService, HeroService, EquipmentService, MatchService, LeaderboardService, AuthenticationService, and ManagementService
+* Main.java as final console menu controller
+
+Please do not write or change code.
+
+Review:
+
+1. Whether business logic is separated from Main.java.
+2. Whether the project structure is suitable for a beginner Java OOP coursework.
+3. Whether the class/service design covers the required features.
+4. Whether any design risk should be mentioned in documentation.
+5. What final architecture notes I should add to plan.md or README.md.
+
+### AI Response Summary
+
+The Architect Agent reviewed the final project architecture and made no code changes.
+
+It said the project has a clear beginner-friendly layered structure:
+
+* model classes store entity data and enums
+* service classes contain business logic and data operations
+* `DataInitializer` creates sample data
+* `GameDataManager` stores shared in-memory data
+* `Main.java` works as the console menu controller
+
+The Architect Agent confirmed that the required features are covered by the service classes:
+
+* login/logout through `AuthenticationService`
+* player lookup through `PlayerService`
+* team overview through `TeamService`
+* hero details through `HeroService`
+* equipment statistics through `EquipmentService`
+* match history through `MatchService`
+* leaderboard through `LeaderboardService`
+* admin management through `ManagementService`
+
+It also confirmed that Admin protection is designed correctly because `Main.java` checks before opening the admin menu and `ManagementService` checks again before each management operation.
+
+The Architect Agent suggested documenting several limitations:
+
+* data is stored in memory only and resets when the program restarts
+* passwords are stored as plain text for coursework simplicity
+* delete operations are shallow and may not clean related references in teams or match records
+* `GameDataManager` returns mutable `ArrayList` objects
+* the project assumes all services share the same `GameDataManager` instance
+* static service fields in `Main.java` are acceptable for a small console coursework project but not ideal for a larger system
+
+### My Decision
+
+I accepted the Architect Agent's review because it confirms that the final project structure is appropriate for a beginner Java OOP coursework.
+
+I will document the known limitations in `plan.md` or `README.md` instead of trying to over-engineer the project at this stage.
+
+I will keep `Main.java` as the final console controller and keep business logic inside service classes.

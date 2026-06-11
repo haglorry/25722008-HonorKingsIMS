@@ -78,7 +78,7 @@ Related commits:
 * ac8672b [Fix] fix equipment index out of bounds in DataInitializer
 * 3ae47c2 [Test] record initial data loading test
 * 641ac02 [Test] record PlayerService lookup tests
-* not yet
+* 5a4b214 [AI-Review] review final project for OOP and runtime issues
 
 
 

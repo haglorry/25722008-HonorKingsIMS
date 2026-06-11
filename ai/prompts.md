@@ -1375,3 +1375,146 @@ This change improves the Java OOP design evidence by showing meaningful use of:
 * code reuse through delegation
 
 I will mention this interface in `plan.md`, `README.md`, and `reflection.md` as part of the Java concepts used in the project.
+
+---
+
+## Prompt 19
+
+**Time:** 2026-06-11 15:44
+**Tool/Model:** Codex
+**Agent Role:** Implementation Agent
+**Related Commit:** d489371 [AI-Implementation] implement basic FileStorageService
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please implement a simple `src/service/FileStorageService.java`.
+
+Goal:
+Add basic file I/O support for the coursework requirement.
+
+Background:
+The coursework requires the project to demonstrate file I/O by saving and loading structured data from a text, CSV, JSON, or other documented format.
+
+My current project already has:
+
+* `GameDataManager`
+* model classes such as `Player`, `Hero`, `Equipment`, `Team`, and `MatchRecord`
+* sample data initialized through `DataInitializer`
+* a final console menu in `Main.java`
+
+For this step, please only implement the file storage service first. Do not integrate it into the final menu yet unless absolutely necessary.
+
+Requirements:
+
+* Use the existing `GameDataManager`.
+* Use only standard Java file I/O.
+* Do not use external libraries.
+* Do not rewrite existing services.
+* Do not change model classes unless absolutely necessary.
+* Do not change `Main.java` unless absolutely necessary.
+* Keep the code beginner-friendly and easy to explain.
+
+Please provide these methods:
+
+* `saveSystemSummary(String filePath)`
+* `savePlayersToCsv(String filePath)`
+* `loadPlayersFromCsv(String filePath)`
+
+File formats:
+
+1. `saveSystemSummary`
+
+  * Save a simple text summary of the current system data.
+  * Include:
+
+    * player count
+    * hero count
+    * equipment count
+    * team count
+    * match record count
+
+2. `savePlayersToCsv`
+
+  * Save players into a CSV file.
+  * Include columns:
+
+    * player ID
+    * player name
+    * level
+    * username
+    * win rate
+
+3. `loadPlayersFromCsv`
+
+  * Load players from a simple CSV file.
+  * Skip the header row if present.
+  * Add players through `GameDataManager`.
+  * Do not add duplicate player IDs.
+  * Do not add players with blank or missing IDs.
+  * Use beginner-friendly error handling.
+  * If some optional fields are missing, use reasonable default values.
+
+Error handling:
+
+* Use `try/catch`.
+* Handle `IOException`.
+* Return beginner-friendly messages instead of crashing.
+* Store the latest operation message in a `lastMessage` field.
+* Provide `getLastMessage()`.
+
+Important:
+
+* This is a beginner coursework project, so keep the CSV format simple.
+* Do not implement a database.
+* Do not implement JSON.
+* Do not change the final menu yet.
+* Explain exactly what files you changed and how save/load works.
+
+### AI Response Summary
+
+Codex implemented one new file: `FileStorageService.java`.
+
+It added basic file I/O methods:
+
+* `saveSystemSummary(String filePath)`
+* `savePlayersToCsv(String filePath)`
+* `loadPlayersFromCsv(String filePath)`
+* `getLastMessage()`
+
+`saveSystemSummary(...)` writes a plain text summary containing counts for players, heroes, equipment, teams, and match records.
+
+`savePlayersToCsv(...)` writes player data into a CSV file with the columns:
+
+`playerId,playerName,level,username,winRate`
+
+`loadPlayersFromCsv(...)` reads the CSV file line by line, skips the header row, ignores blank or duplicate IDs, and adds valid players through `GameDataManager`.
+
+Codex also added beginner-friendly error handling using `try/catch` and `IOException`.
+
+Missing optional fields use default values:
+
+* name: `Unknown Player`
+* level: `1`
+* username: blank
+* win rate: `0`
+
+Codex did not change `Main.java`, model classes, or existing service logic.
+
+### My Decision
+
+I accepted this implementation because the coursework requires file I/O evidence, and this service adds simple save/load functionality without overcomplicating the project.
+
+I accepted the CSV format because it is easy to explain and suitable for beginner Java coursework.
+
+I compiled the project myself after Codex finished.
+
+I manually tested:
+
+* saving a system summary text file
+* saving players to a CSV file
+* loading players from the CSV file
+* skipping duplicate player IDs during loading
+
+The test showed that 15 players were exported, and when loading the same file back, 0 new players were added and 15 duplicate rows were skipped. This is expected because the players already existed in memory.

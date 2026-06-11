@@ -18,6 +18,8 @@ For Admin data management, Codex implemented ManagementService.java with Admin-o
 For final integration, Codex replaced `Main.java` with a console menu controller that connects all completed services and keeps business logic inside service classes.
 For dataset compliance, Codex updated `DataInitializer.java` so that each team has 5 players and each player owns at least 3 heroes.
 For Java interface evidence, Codex added `Reportable<T>` and connected it to player, team, hero, and equipment report services.
+For file I/O evidence, Codex implemented `FileStorageService.java` with methods to save a system summary, save players to CSV, and load players from CSV using standard Java file I/O.
+
 
 Human decision:
 I limited Codex to small implementation tasks instead of asking it to write the full project.
@@ -47,6 +49,7 @@ Related commits:
 - a51a8ea [AI-Implementation] integrate final console menu in Main
 - 4c8ffc4 [Fix] update initial dataset
 - 6f9499b [AI-Implementation] add Reportable interface to service reports
+- d489371 [AI-Implementation] implement basic FileStorageService
 
 ## Testing / Reviewer Agent
 

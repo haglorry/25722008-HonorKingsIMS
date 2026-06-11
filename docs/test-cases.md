@@ -1031,3 +1031,55 @@ The menu can return after each feature using the “Press Enter to return to the
 The failed login and player-not-found cases were handled without crashing.
 
 This test only records selected representative menu flows. Individual service features were already tested in earlier test cases.
+
+
+
+## Test 12: Updated Dataset Minimum Requirements
+
+### Function Tested
+
+Initial dataset compliance with coursework minimum dataset requirements.
+
+### Input
+
+Compile and run the project after updating `DataInitializer.java`.
+
+```powershell
+javac -d out src\Main.java src\model\*.java src\util\*.java src\service\*.java
+java -cp out Main
+Expected Output
+```
+
+The dataset should meet the coursework minimum requirements:
+
+At least 3 teams.
+Each team should have at least 5 players.
+At least 10 players.
+Each player should own at least 3 heroes.
+At least 15 heroes.
+Each hero should have at least 2 compatible equipment items.
+At least 20 equipment items.
+At least 10 match records.
+Actual Output
+
+After updating DataInitializer.java, the verified dataset counts were:
+```
+Teams: 3
+Players: 15
+Team members: 5 per team
+Heroes: 16
+Hero equipment links: 4 per hero
+Equipment: 20
+Match records: 10
+Result
+```
+
+Pass.
+
+Notes
+
+The dataset was updated because the earlier version had 12 players, 3 teams with 4 members each, and players owned only 2 heroes.
+
+The updated version satisfies the coursework minimum dataset requirements.
+
+Only DataInitializer.java was changed. No service logic, menu code, model classes, file I/O, or database code was changed.

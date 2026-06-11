@@ -148,52 +148,64 @@ public class DataInitializer {
         Player player1 = new Player("P001", "Chen Yu", 12);
         player1.setUsername("player001");
         player1.setPassword("player123");
-        addHeroes(player1, heroList, 0, 3);
+        addHeroes(player1, heroList, 0, 3, 7);
         playerList.add(player1);
 
         Player player2 = new Player("P002", "Lin Hao", 18);
-        addHeroes(player2, heroList, 1, 10);
+        addHeroes(player2, heroList, 1, 10, 13);
         playerList.add(player2);
 
         Player player3 = new Player("P003", "Wang Lei", 22);
-        addHeroes(player3, heroList, 2, 8);
+        addHeroes(player3, heroList, 2, 8, 14);
         playerList.add(player3);
 
         Player player4 = new Player("P004", "Zhao Ming", 15);
-        addHeroes(player4, heroList, 4, 5);
+        addHeroes(player4, heroList, 4, 5, 11);
         playerList.add(player4);
 
         Player player5 = new Player("P005", "Liu Yan", 20);
-        addHeroes(player5, heroList, 6, 12);
+        addHeroes(player5, heroList, 6, 12, 15);
         playerList.add(player5);
 
         Player player6 = new Player("P006", "Sun Jie", 17);
-        addHeroes(player6, heroList, 7, 15);
+        addHeroes(player6, heroList, 7, 15, 0);
         playerList.add(player6);
 
         Player player7 = new Player("P007", "Xu Feng", 19);
-        addHeroes(player7, heroList, 8, 13);
+        addHeroes(player7, heroList, 8, 13, 2);
         playerList.add(player7);
 
         Player player8 = new Player("P008", "He Tao", 13);
-        addHeroes(player8, heroList, 9, 11);
+        addHeroes(player8, heroList, 9, 11, 3);
         playerList.add(player8);
 
         Player player9 = new Player("P009", "Guo Chen", 21);
-        addHeroes(player9, heroList, 14, 2);
+        addHeroes(player9, heroList, 14, 2, 6);
         playerList.add(player9);
 
         Player player10 = new Player("P010", "Tang Rui", 16);
-        addHeroes(player10, heroList, 5, 3);
+        addHeroes(player10, heroList, 5, 3, 10);
         playerList.add(player10);
 
         Player player11 = new Player("P011", "Zhou Ning", 23);
-        addHeroes(player11, heroList, 0, 6);
+        addHeroes(player11, heroList, 0, 6, 12);
         playerList.add(player11);
 
         Player player12 = new Player("P012", "Ma Jun", 14);
-        addHeroes(player12, heroList, 1, 4);
+        addHeroes(player12, heroList, 1, 4, 15);
         playerList.add(player12);
+
+        Player player13 = new Player("P013", "Qin Yue", 11);
+        addHeroes(player13, heroList, 2, 5, 9);
+        playerList.add(player13);
+
+        Player player14 = new Player("P014", "Fang Kai", 17);
+        addHeroes(player14, heroList, 4, 7, 13);
+        playerList.add(player14);
+
+        Player player15 = new Player("P015", "Song Yi", 19);
+        addHeroes(player15, heroList, 8, 10, 14);
+        playerList.add(player15);
 
         return playerList;
     }
@@ -217,15 +229,15 @@ public class DataInitializer {
         ArrayList<Team> teamList = new ArrayList<Team>();
 
         Team team1 = new Team("T001", "Dragon Squad");
-        addPlayers(team1, playerList, 0, 1, 2, 3);
+        addPlayers(team1, playerList, 0, 1, 2, 3, 12);
         teamList.add(team1);
 
         Team team2 = new Team("T002", "Phoenix Guard");
-        addPlayers(team2, playerList, 4, 5, 6, 7);
+        addPlayers(team2, playerList, 4, 5, 6, 7, 13);
         teamList.add(team2);
 
         Team team3 = new Team("T003", "Tiger Force");
-        addPlayers(team3, playerList, 8, 9, 10, 11);
+        addPlayers(team3, playerList, 8, 9, 10, 11, 14);
         teamList.add(team3);
 
         return teamList;

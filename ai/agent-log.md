@@ -50,6 +50,7 @@ Related commits:
 - 4c8ffc4 [Fix] update initial dataset
 - 6f9499b [AI-Implementation] add Reportable interface to service reports
 - d489371 [AI-Implementation] implement basic FileStorageService
+- 1a52ad4 [AI-Implementation] integrate FileStorageService into Main menu
 
 ## Testing / Reviewer Agent
 

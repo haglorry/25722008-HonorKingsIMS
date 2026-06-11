@@ -1518,3 +1518,106 @@ I manually tested:
 * skipping duplicate player IDs during loading
 
 The test showed that 15 players were exported, and when loading the same file back, 0 new players were added and 15 duplicate rows were skipped. This is expected because the players already existed in memory.
+
+
+---
+
+## Prompt 20
+
+**Time:** 2026-06-11 15:58
+**Tool/Model:** Codex
+**Agent Role:** Implementation Agent
+**Related Commit:** 1a52ad4 [AI-Implementation] integrate FileStorageService into Main menu
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only update `src/Main.java` to integrate the existing `FileStorageService` into the final console menu.
+
+Goal:
+Make the existing file I/O feature accessible from the menu.
+
+Background:
+`FileStorageService.java` already exists and provides:
+
+* `saveSystemSummary(String filePath)`
+* `savePlayersToCsv(String filePath)`
+* `loadPlayersFromCsv(String filePath)`
+* `getLastMessage()`
+
+Requirements:
+
+* Do not rewrite `FileStorageService`.
+* Do not rewrite existing service classes.
+* Keep `Main.java` as a controller only.
+* Do not move file I/O logic into `Main.java`.
+* `Main.java` should only call `FileStorageService` methods and print returned messages.
+* Use the existing shared `GameDataManager`.
+* Create and use one shared `FileStorageService` instance.
+
+Update the main menu to include File Storage.
+
+Add a File Storage submenu with:
+
+1. Save system summary
+2. Save players to CSV
+3. Load players from CSV
+4. Back to main menu
+
+Default file paths:
+
+* system summary: `data/system-summary.txt`
+* players CSV: `data/players.csv`
+
+Requirements for file storage menu:
+
+* If the `data` folder does not exist, create it or handle it safely.
+* Print beginner-friendly success or failure messages.
+* Return to the main menu after each operation.
+* Handle invalid input without crashing.
+* Keep helper methods small and readable.
+* Do not add GUI.
+* Do not implement database or JSON.
+
+After the change, explain:
+
+1. What changed in `Main.java`.
+2. How the file storage submenu works.
+3. How this keeps business logic inside `FileStorageService`.
+
+### AI Response Summary
+
+Codex updated only `Main.java`.
+
+It added one shared `FileStorageService` instance alongside the existing shared `GameDataManager`.
+
+It updated the main menu to include `File Storage` as option `9`, shifted `Logout` to option `10`, and set `Exit` as option `11`.
+
+It added a file storage submenu with options to:
+
+* save system summary
+* save players to CSV
+* load players from CSV
+* return to the main menu
+
+Each file action calls the existing `FileStorageService` methods using the default paths:
+
+* `data/system-summary.txt`
+* `data/players.csv`
+
+Codex kept file reading and writing logic inside `FileStorageService`. `Main.java` only handles menu flow, user input, method calls, and printed messages.
+
+Codex confirmed that the project still compiles.
+
+### My Decision
+
+I accepted this implementation because it makes the file I/O feature accessible from the final console menu.
+
+I accepted that `Exit` is option `11` because the menu remains clear and functional.
+
+I checked that `Main.java` still behaves as a controller and does not contain file I/O business logic.
+
+I compiled the project myself after Codex finished.
+
+I will manually test the File Storage menu by saving the system summary, saving players to CSV, loading players from CSV, and exiting the program.

@@ -1222,3 +1222,25 @@ I will also enforce or document username uniqueness for future added players.
 I will document shallow delete operations, in-memory data, plain-text passwords, mutable lists, and missing true hero picks as known limitations.
 
 I will not make large structural changes at this stage because the reviewer found no high severity issue and the current project is appropriate for beginner Java coursework.
+
+## Prompt 17 
+
+**Time:** 2026-06-11 14:23 
+**Tool/Model:** Codex  
+**Agent Role:** Implementation Agent  
+**Related Commit:** 4c8ffc4 [Fix] update initial dataset
+
+### AI Response Summary
+Codex updated only DataInitializer.java.
+Players increased from 12 to 15.
+Each team now has 5 players.
+Existing players P001 to P012 now each own 3 heroes.
+New players P013, P014, and P015 were added.
+Each new player owns 3 heroes.
+The dataset now has 3 teams, 15 players, 16 heroes, 20 equipment items, and 10 match records.
+No service logic, menu code, model classes, file I/O, or database code was changed.
+
+### My Decision
+I accepted this fix because the coursework requires each team to have at least 5 players and each player to own at least 3 heroes.
+I checked the updated dataset counts and confirmed that the project still compiles.
+This fix was necessary for meeting the minimum dataset requirements before final submission.

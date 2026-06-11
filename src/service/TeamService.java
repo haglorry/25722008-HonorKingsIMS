@@ -6,7 +6,7 @@ import model.Team;
 import java.lang.reflect.Method;
 import java.util.Locale;
 
-public class TeamService {
+public class TeamService implements Reportable<Team> {
     private GameDataManager manager;
 
     public TeamService(GameDataManager manager) {
@@ -91,6 +91,11 @@ public class TeamService {
         report.append("Top player: ").append(formatPlayer(getTopPlayer(team))).append("\n");
 
         return report.toString();
+    }
+
+    @Override
+    public String getReport(Team team) {
+        return getTeamReport(team);
     }
 
     private void appendMembers(StringBuilder report, Team team) {

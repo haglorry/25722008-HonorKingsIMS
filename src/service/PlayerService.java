@@ -5,7 +5,7 @@ import model.Hero;
 import model.Player;
 import model.Team;
 
-public class PlayerService {
+public class PlayerService implements Reportable<Player> {
     private GameDataManager manager;
 
     public PlayerService(GameDataManager manager) {
@@ -53,6 +53,11 @@ public class PlayerService {
         }
 
         return report.toString();
+    }
+
+    @Override
+    public String getReport(Player player) {
+        return getPlayerReport(player);
     }
 
     private Team findTeamForPlayer(Player player) {

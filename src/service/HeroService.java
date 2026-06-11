@@ -7,7 +7,7 @@ import model.Player;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 
-public class HeroService {
+public class HeroService implements Reportable<Hero> {
     private GameDataManager manager;
 
     public HeroService(GameDataManager manager) {
@@ -65,6 +65,11 @@ public class HeroService {
         appendPlayersWhoOwnHero(report, hero);
 
         return report.toString();
+    }
+
+    @Override
+    public String getReport(Hero hero) {
+        return getHeroReport(hero);
     }
 
     private boolean ownsHero(Player player, Hero hero) {

@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-public class EquipmentService {
+public class EquipmentService implements Reportable<Equipment> {
     private GameDataManager manager;
 
     public EquipmentService(GameDataManager manager) {
@@ -76,6 +76,11 @@ public class EquipmentService {
         report.append("Usage count: ").append(getEquipmentUsageCount(equipment)).append("\n");
 
         return report.toString();
+    }
+
+    @Override
+    public String getReport(Equipment equipment) {
+        return getEquipmentReport(equipment);
     }
 
     public ArrayList<Equipment> rankEquipmentByUsageCount() {

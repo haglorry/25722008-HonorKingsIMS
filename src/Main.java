@@ -1,32 +1,34 @@
-import model.Person;
 import service.AuthenticationService;
 import service.GameDataManager;
+import service.ManagementService;
 
 public class Main {
     public static void main(String[] args) {
         GameDataManager manager = new GameDataManager();
         AuthenticationService authService = new AuthenticationService(manager);
+        ManagementService managementService = new ManagementService(manager, authService);
 
         System.out.println("Honor of Kings Information Management System");
-        System.out.println("AuthenticationService test started.");
+        System.out.println("ManagementService test started.");
         System.out.println();
 
-        Person admin = authService.login("admin", "admin123");
-        System.out.println("Admin login success: " + (admin != null));
-        System.out.println("Is admin: " + authService.isAdmin());
-        System.out.println("Is player: " + authService.isPlayer());
+        System.out.println("Try delete player without login:");
+        System.out.println(managementService.deletePlayerById("P001"));
+        System.out.println("Message: " + managementService.getLastMessage());
+
+        authService.login("player001", "player123");
+        System.out.println();
+        System.out.println("Try delete player as Player:");
+        System.out.println(managementService.deletePlayerById("P001"));
+        System.out.println("Message: " + managementService.getLastMessage());
 
         authService.logout();
-        System.out.println("After logout, logged in: " + authService.isLoggedIn());
+        authService.login("admin", "admin123");
+        System.out.println();
+        System.out.println("Try delete player as Admin:");
+        System.out.println(managementService.deletePlayerById("P012"));
+        System.out.println("Message: " + managementService.getLastMessage());
 
-        Person player = authService.login("player001", "player123");
-        System.out.println("Player login success: " + (player != null));
-        System.out.println("Is admin: " + authService.isAdmin());
-        System.out.println("Is player: " + authService.isPlayer());
-
-        authService.logout();
-
-        Person wrong = authService.login("admin", "wrongpassword");
-        System.out.println("Wrong password login success: " + (wrong != null));
+        System.out.println("Remaining players: " + manager.getPlayers().size());
     }
 }

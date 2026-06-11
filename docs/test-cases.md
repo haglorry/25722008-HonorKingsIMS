@@ -804,3 +804,74 @@ The temporary `Main.java` file was only used to test this feature. The final `Ma
 
 The current login system uses simple sample usernames and passwords for coursework testing. It is not intended to be a secure real-world authentication system.
 
+---
+
+## Test 10: ManagementService Admin Data Management
+
+### Function Tested
+
+`ManagementService` Admin-only data management permission checking and player deletion.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+Test actions:
+
+```text
+1. Try to delete player P001 without login.
+2. Login as Player using player001 / player123 and try to delete player P001.
+3. Login as Admin using admin / admin123 and delete player P012.
+```
+
+The temporary `Main.java` file was changed to call `ManagementService` methods for testing Admin-only permissions.
+
+### Expected Output
+
+The program should show:
+
+* Deleting a player without login should fail.
+* Deleting a player as a Player user should fail.
+* Deleting a player as an Admin user should succeed.
+* The player count should decrease after successful Admin deletion.
+* The program should not crash.
+
+### Actual Output
+
+The program displayed:
+
+```text
+Honor of Kings Information Management System
+ManagementService test started.
+
+Try delete player without login:
+false
+Message: Access denied. Admin only.
+
+Try delete player as Player:
+false
+Message: Access denied. Admin only.
+
+Try delete player as Admin:
+true
+Message: Player deleted successfully.
+Remaining players: 11
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+`ManagementService` successfully restricted data management functions to Admin users.
+
+The permission check is inside `ManagementService`, not directly inside `Main.java`.
+
+The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
+
+This test confirms that Admin data management rules work for player deletion. Other add/delete methods follow the same Admin-only structure.

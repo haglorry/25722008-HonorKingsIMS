@@ -671,3 +671,123 @@ I compiled the project myself after Codex finished.
 I will manually test the leaderboard reports using temporary calls in `Main.java`.
 
 I will keep leaderboard logic inside `LeaderboardService` instead of putting it directly into `Main.java`.
+
+
+---
+
+## Prompt 11
+
+**Time:** 2026-06-11 10:37
+**Tool/Model:** Codex
+**Agent Role:** Implementation Agent
+**Related Commit:** 3b235f7 [AI-Implementation] implement AuthenticationService
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only implement `src/service/AuthenticationService.java`.
+
+Goal:
+Implement simple Admin and Player login/logout functionality.
+
+Requirements:
+
+* Use the existing `GameDataManager`.
+* Use the existing `Person`, `Admin`, `Player`, and `Role` classes.
+* Do not implement the final menu yet.
+* Do not implement file I/O, leaderboard, match history, or admin data management yet.
+* Do not rewrite the whole project.
+* Do not put login validation logic directly into `Main.java`.
+
+Please inspect the existing model classes first.
+
+If `Person`, `Admin`, or `Player` already has username, password, or role fields, use the existing fields and getters.
+
+If username/password fields are missing, add them in the smallest beginner-friendly way:
+
+* private fields
+* getters and setters
+* keep existing constructors working if possible
+
+If there is no sample Admin account, add one simple Admin account through `DataInitializer` or `GameDataManager`, whichever fits the current structure better.
+
+Please provide methods:
+
+* `login(String username, String password)`
+* `logout()`
+* `getCurrentUser()`
+* `isLoggedIn()`
+* `isAdmin()`
+* `isPlayer()`
+
+Login behavior:
+
+* Return the logged-in `Person` object if username and password are correct.
+* Return `null` if login fails.
+* Store the current logged-in user inside `AuthenticationService`.
+
+Role behavior:
+
+* Admin users should be recognized as Admin.
+* Player users should be recognized as Player.
+* `isAdmin()` should return true only when the current user is an Admin.
+* `isPlayer()` should return true only when the current user is a Player.
+
+Testing accounts:
+
+* Admin username: admin
+* Admin password: admin123
+* Player username: player001
+* Player password: player123
+
+Keep the code simple and readable.
+
+Explain:
+
+1. What files you changed.
+2. Whether you needed to modify `Person`, `Admin`, `Player`, `DataInitializer`, or `GameDataManager`.
+3. How login and role checking work.
+
+### AI Response Summary
+
+Codex implemented `AuthenticationService.java`.
+
+It added:
+
+* `login(String username, String password)`
+* `logout()`
+* `getCurrentUser()`
+* `isLoggedIn()`
+* `isAdmin()`
+* `isPlayer()`
+
+Codex also modified `Person.java` to add `username` and `password` fields with getters and setters.
+
+`DataInitializer.java` was updated to create one sample Admin account and one sample Player account:
+
+* Admin: `admin / admin123`
+* Player: `player001 / player123`
+
+`GameDataManager.java` was updated to load the sample admin list.
+
+Codex did not need to modify `Admin.java` or `Player.java`.
+
+### My Decision
+
+I accepted this implementation because Admin and Player login is a required coursework feature.
+
+I accepted the small modification to `Person.java` because username and password are needed for login.
+
+I compiled the project myself after Codex finished.
+
+I manually tested:
+
+* successful Admin login
+* Admin role checking
+* logout
+* successful Player login
+* Player role checking
+* failed login with a wrong password
+
+The output matched the expected login behavior.

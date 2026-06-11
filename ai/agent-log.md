@@ -13,6 +13,7 @@ For hero details, Codex implemented `HeroService.java` with methods to find hero
 For equipment statistics, Codex implemented `EquipmentService.java` with methods to calculate equipment usage count, rank equipment by usage count, and generate an equipment statistics report.
 For match history, Codex implemented `MatchService.java` with methods to find matches by player or team and generate player/team match history reports.
 For leaderboard features, Codex implemented `LeaderboardService.java` and added simple `winRate` support to `Player.java` and `Team.java`.
+For authentication, Codex implemented `AuthenticationService.java` with Admin and Player login, logout, current user tracking, and role checking.
 
 
 Human decision:
@@ -38,6 +39,7 @@ Related commits:
 - 5e462f9 [AI-Implementation] implement EquipmentService Statistics
 - 731be91 [AI-Implementation] implement MatchService for match history
 - 70559ca [AI-Implementation] implement LeaderboardService
+- 3b235f7 [AI-Implementation] implement AuthenticationService
 
 ## Testing / Reviewer Agent
 

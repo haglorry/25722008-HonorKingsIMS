@@ -727,3 +727,80 @@ The leaderboard logic is inside `LeaderboardService`, not directly inside `Main.
 
 The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
 
+---
+
+## Test 09: AuthenticationService Login and Role Checking
+
+### Function Tested
+
+`AuthenticationService` Admin login, Player login, logout, and role checking.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+Test accounts:
+
+```text
+Admin username: admin
+Admin password: admin123
+
+Player username: player001
+Player password: player123
+
+Wrong password test:
+username: admin
+password: wrongpassword
+```
+
+The temporary `Main.java` file was changed to call `AuthenticationService` methods for testing login and role checking.
+
+### Expected Output
+
+The program should show:
+
+* Admin login succeeds with the correct Admin username and password.
+* `isAdmin()` returns `true` for Admin.
+* `isPlayer()` returns `false` for Admin.
+* After logout, `isLoggedIn()` returns `false`.
+* Player login succeeds with the correct Player username and password.
+* `isAdmin()` returns `false` for Player.
+* `isPlayer()` returns `true` for Player.
+* Login fails when the password is wrong.
+
+### Actual Output
+
+The program displayed:
+
+```text
+Honor of Kings Information Management System
+AuthenticationService test started.
+
+Admin login success: true
+Is admin: true
+Is player: false
+After logout, logged in: false
+Player login success: true
+Is admin: false
+Is player: true
+Wrong password login success: false
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+`AuthenticationService` successfully handled Admin login, Player login, logout, and role checking.
+
+The login validation logic is inside `AuthenticationService`, not directly inside `Main.java`.
+
+The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
+
+The current login system uses simple sample usernames and passwords for coursework testing. It is not intended to be a secure real-world authentication system.
+

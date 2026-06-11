@@ -76,6 +76,8 @@ It also suggested that feature logic should not be placed directly in `Main.java
 
 In the final architecture review, the Architect Agent confirmed that the project uses a clear layered structure:
 
+In the final OOP design review, the Architect Agent checked whether the project clearly demonstrated Java OOP concepts, service separation, and beginner-friendly design before submission.
+
 * model classes store entity data
 * service classes contain business logic
 * `DataInitializer` creates sample data

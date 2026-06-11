@@ -1,0 +1,6 @@
+System Summary
+Player Count: 15
+Hero Count: 16
+Equipment Count: 20
+Team Count: 3
+Match Record Count: 10

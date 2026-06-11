@@ -24,7 +24,7 @@ public class GameDataManager {
         players = DataInitializer.createSamplePlayers(heroes);
         teams = DataInitializer.createSampleTeams(players);
         matchRecords = DataInitializer.createSampleMatches(teams);
-        admins = new ArrayList<Admin>();
+        admins = DataInitializer.createSampleAdmins();
     }
 
     public ArrayList<Player> getPlayers() {

@@ -4,6 +4,8 @@ public abstract class Person {
     private String id;
     private String name;
     private Role role;
+    private String username;
+    private String password;
 
     public Person(String id, String name, Role role) {
         this.id = id;
@@ -33,6 +35,22 @@ public abstract class Person {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     @Override

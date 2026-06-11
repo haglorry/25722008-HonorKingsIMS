@@ -1,5 +1,6 @@
 package util;
 
+import model.Admin;
 import model.Equipment;
 import model.EquipmentType;
 import model.Hero;
@@ -145,6 +146,8 @@ public class DataInitializer {
         ArrayList<Player> playerList = new ArrayList<Player>();
 
         Player player1 = new Player("P001", "Chen Yu", 12);
+        player1.setUsername("player001");
+        player1.setPassword("player123");
         addHeroes(player1, heroList, 0, 3);
         playerList.add(player1);
 
@@ -193,6 +196,17 @@ public class DataInitializer {
         playerList.add(player12);
 
         return playerList;
+    }
+
+    public static ArrayList<Admin> createSampleAdmins() {
+        ArrayList<Admin> adminList = new ArrayList<Admin>();
+
+        Admin admin = new Admin("A001", "System Admin", "Management");
+        admin.setUsername("admin");
+        admin.setPassword("admin123");
+        adminList.add(admin);
+
+        return adminList;
     }
 
     public static ArrayList<Team> createSampleTeams() {

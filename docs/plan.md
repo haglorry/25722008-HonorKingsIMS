@@ -165,3 +165,11 @@ Admin can manage:
 4. Teams
 5. Match records
 For each part, the data can be added, deleted and changed. The changing method is a combination of delete and add method.
+
+##### Plan for after improvement
+after reviewed by architecture agent, there are some limitations:
+1, the system can not save data after quiting running.
+2, the delete operation can only remove records from the main data list, but leaves record in teams and match records.
+3, the system assumes all services share the same GameDataManager instance.
+
+now i want to make a data saving function, and addressing the remove operation issue first.

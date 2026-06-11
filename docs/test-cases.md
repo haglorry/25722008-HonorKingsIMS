@@ -875,3 +875,159 @@ The permission check is inside `ManagementService`, not directly inside `Main.ja
 The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
 
 This test confirms that Admin data management rules work for player deletion. Other add/delete methods follow the same Admin-only structure.
+
+
+---
+
+## Test 11: Final Main Menu Integration
+
+### Function Tested
+
+Final `Main.java` console menu integration.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+Tested menu flows:
+
+```text
+1. Login with wrong username/password.
+2. Player Lookup by player ID.
+3. Player Lookup with wrong input type.
+4. Team Overview by team ID.
+5. Equipment Statistics menu option.
+6. Return to main menu after each feature.
+```
+
+### Expected Output
+
+The program should:
+
+* Display the main menu.
+* Show current user status.
+* Handle failed login without crashing.
+* Allow player lookup through `PlayerService`.
+* Show a friendly message when a player is not found.
+* Allow team overview through `TeamService`.
+* Allow access to equipment statistics through `EquipmentService`.
+* Return to the main menu after each feature.
+* Keep business logic inside service classes instead of directly inside `Main.java`.
+
+### Actual Output
+
+The program displayed the main menu:
+
+```text
+Honor of Kings Information Management System
+Current user: Not logged in
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. Logout
+10. Exit
+Choose an option:
+```
+
+Failed login test:
+
+```text
+Choose an option: 1
+Username: Harry
+Password: harry0505hhr
+Login failed. Please check your username and password.
+```
+
+Player lookup with wrong ID input:
+
+```text
+Choose an option: 2
+
+Player Lookup
+1. Search by player ID
+2. Search by player name
+Choose an option: 1
+Player ID: Lin Hao
+
+Player not found.
+```
+
+Player lookup with valid player ID:
+
+```text
+Choose an option: 2
+
+Player Lookup
+1. Search by player ID
+2. Search by player name
+Choose an option: 1
+Player ID: P002
+
+Player Report
+ID: P002
+Name: Lin Hao
+Team: T001 - Dragon Squad
+Level: 18
+Owned heroes:
+- H002 - Diao Chan (MAGE)
+  Compatible equipment:
+  - E004 - Magic Staff (MAGIC, price: 450)
+  - E005 - Arcane Wand (MAGIC, price: 680)
+  - E010 - Jungle Knife (JUNGLE, price: 350)
+  - E014 - Ice Scepter (MAGIC, price: 840)
+- H011 - Lian Po (TANK)
+  Compatible equipment:
+  - E006 - Steel Shield (DEFENSE, price: 500)
+  - E007 - Guardian Armor (DEFENSE, price: 720)
+  - E016 - Nature Cloak (DEFENSE, price: 780)
+  - E019 - Stone Plate (DEFENSE, price: 950)
+```
+
+Team overview test:
+
+```text
+Choose an option: 3
+
+Team Overview
+1. Search by team ID
+2. Search by team name
+Choose an option: 1
+Team ID: T002
+
+Team Report
+ID: T002
+Name: Phoenix Guard
+Members:
+- P005 - Liu Yan (level: 20)
+- P006 - Sun Jie (level: 17)
+- P007 - Xu Feng (level: 19)
+- P008 - He Tao (level: 13)
+Average level: 17.25
+Win rate: 50.0
+Top player: P005 - Liu Yan (level: 20)
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+The final `Main.java` successfully works as a console menu controller.
+
+It calls existing service classes instead of directly implementing business logic.
+
+The menu can return after each feature using the “Press Enter to return to the menu” flow.
+
+The failed login and player-not-found cases were handled without crashing.
+
+This test only records selected representative menu flows. Individual service features were already tested in earlier test cases.

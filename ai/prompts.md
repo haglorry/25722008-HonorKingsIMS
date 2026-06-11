@@ -891,3 +891,113 @@ I manually tested:
 The first two tests correctly returned `false` with `Access denied. Admin only.`
 
 The Admin test returned `true`, deleted the player successfully, and reduced the player count from 12 to 11.
+
+---
+
+## Prompt 13
+
+**Time:** 2026-06-11 11:12
+**Tool/Model:** Codex
+**Agent Role:** Implementation Agent
+**Related Commit:** a51a8ea [AI-Implementation] integrate final console menu in Main
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only replace `src/Main.java` with the final console menu controller.
+
+Goal:
+Integrate the existing services into a menu-driven console application.
+
+Important:
+`Main.java` should act as a controller only.
+Do not move business logic into `Main.java`.
+Do not rewrite existing service classes unless absolutely necessary.
+
+Use the existing services:
+
+* `GameDataManager`
+* `PlayerService`
+* `TeamService`
+* `HeroService`
+* `EquipmentService`
+* `MatchService`
+* `LeaderboardService`
+* `AuthenticationService`
+* `ManagementService`
+
+Main menu options:
+
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. Logout
+10. Exit
+
+Requirements:
+
+* Use `Scanner` for console input.
+* Handle invalid menu input without crashing.
+* After each feature, return to the main menu.
+* Login should use `AuthenticationService`.
+* Logout should use `AuthenticationService.logout()`.
+* Player Lookup should call `PlayerService`.
+* Team Overview should call `TeamService`.
+* Hero Details should call `HeroService`.
+* Equipment Statistics should call `EquipmentService`.
+* Match History should call `MatchService`.
+* Leaderboard should call `LeaderboardService`.
+* Admin Data Management should call `ManagementService`.
+* Admin Data Management should only be available when `AuthenticationService.isAdmin()` is true.
+* If a non-admin user tries to access Admin Data Management, show a clear access denied message.
+* Keep the code beginner-friendly.
+* Keep helper methods small and readable.
+* Do not implement file I/O yet.
+* Do not add GUI.
+* Do not delete existing services.
+
+For Admin Data Management menu, include simple options:
+
+1. Delete player by ID
+2. Delete hero by name
+3. Delete equipment by ID
+4. Delete team by ID
+5. Delete match record by ID
+6. Back to main menu
+
+If add functions require complex object construction, provide simple placeholders, but delete functions should call `ManagementService`.
+
+Explain what you changed.
+
+### AI Response Summary
+
+Codex replaced `Main.java` with the final console menu controller.
+
+It added a menu-driven console application using `Scanner`.
+
+The menu integrates the existing services:
+`GameDataManager`, `PlayerService`, `TeamService`, `HeroService`, `EquipmentService`, `MatchService`, `LeaderboardService`, `AuthenticationService`, and `ManagementService`.
+
+It added menu options for login, player lookup, team overview, hero details, equipment statistics, match history, leaderboard, admin data management, logout, and exit.
+
+It also added an Admin Data Management submenu with delete actions routed through `ManagementService`.
+
+Codex said it only edited `src/Main.java`.
+
+### My Decision
+
+I accepted this implementation because it connects the completed service classes into a usable console application.
+
+I compiled and ran the program myself after Codex finished.
+
+I manually tested key menu flows, including failed login, player lookup, team overview, and returning to the menu after each feature.
+
+The temporary testing version of `Main.java` has now been replaced by the final menu controller.
+
+I also checked that business logic remains inside service classes instead of being moved directly into `Main.java`.

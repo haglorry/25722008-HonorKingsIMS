@@ -156,3 +156,12 @@ Player should make an account and set password. After entering password, player 
 
 The AI agent can not rewrite the whole project.
 It can only create AuthenticationService under src directory.
+
+##### Plan for admin service
+Admin can manage:
+1. Players
+2. Heroes
+3. Equipment
+4. Teams
+5. Match records
+For each part, the data can be added, deleted and changed. The changing method is a combination of delete and add method.

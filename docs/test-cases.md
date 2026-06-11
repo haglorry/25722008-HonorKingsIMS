@@ -582,3 +582,148 @@ The temporary `Main.java` file was only used to test this feature. The final `Ma
 The current `MatchRecord` model does not store actual hero picks. Therefore, the report clearly states that hero picks are not available and shows player-owned heroes separately as “not match picks.”
 
 This is acceptable at this stage because the program should not invent match pick data that is not stored in the model.
+
+---
+
+## Test 08: LeaderboardService Ranking
+
+### Function Tested
+
+`LeaderboardService` player and team leaderboard ranking.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+The temporary `Main.java` file was changed to call `LeaderboardService` methods for testing player and team leaderboard reports.
+
+### Ranking Rules
+
+Player leaderboard supports:
+
+* ranking by level
+* ranking by win rate
+* ranking by match count
+
+Team leaderboard supports:
+
+* ranking by average level
+* ranking by win rate
+* ranking by match count
+
+Tie handling:
+
+If two players or two teams have the same ranking value, they are sorted by name in alphabetical order.
+
+### Expected Output
+
+The program should display:
+
+* player leaderboard report
+* team leaderboard report
+* ranking by level or average level
+* ranking by win rate
+* ranking by match count
+* player/team ID
+* player/team name
+* win rate
+* match count
+
+The program should not crash when generating leaderboard reports.
+
+### Actual Output
+
+The program displayed:
+
+```text
+Player Leaderboard Report
+
+Ranking by Level
+Rank | Player ID | Player Name | Level | Win Rate | Match Count
+1 | P011 | Zhou Ning | 23 | 50.00% | 6
+2 | P003 | Wang Lei | 22 | 33.33% | 6
+3 | P009 | Guo Chen | 21 | 50.00% | 6
+4 | P005 | Liu Yan | 20 | 50.00% | 6
+5 | P007 | Xu Feng | 19 | 50.00% | 6
+6 | P002 | Lin Hao | 18 | 33.33% | 6
+7 | P006 | Sun Jie | 17 | 50.00% | 6
+8 | P010 | Tang Rui | 16 | 50.00% | 6
+9 | P004 | Zhao Ming | 15 | 33.33% | 6
+10 | P012 | Ma Jun | 14 | 50.00% | 6
+11 | P008 | He Tao | 13 | 50.00% | 6
+12 | P001 | Chen Yu | 12 | 33.33% | 6
+
+Ranking by Win Rate
+Rank | Player ID | Player Name | Level | Win Rate | Match Count
+1 | P009 | Guo Chen | 21 | 50.00% | 6
+2 | P008 | He Tao | 13 | 50.00% | 6
+3 | P005 | Liu Yan | 20 | 50.00% | 6
+4 | P012 | Ma Jun | 14 | 50.00% | 6
+5 | P006 | Sun Jie | 17 | 50.00% | 6
+6 | P010 | Tang Rui | 16 | 50.00% | 6
+7 | P007 | Xu Feng | 19 | 50.00% | 6
+8 | P011 | Zhou Ning | 23 | 50.00% | 6
+9 | P001 | Chen Yu | 12 | 33.33% | 6
+10 | P002 | Lin Hao | 18 | 33.33% | 6
+11 | P003 | Wang Lei | 22 | 33.33% | 6
+12 | P004 | Zhao Ming | 15 | 33.33% | 6
+
+Ranking by Match Count
+Rank | Player ID | Player Name | Level | Win Rate | Match Count
+1 | P001 | Chen Yu | 12 | 33.33% | 6
+2 | P009 | Guo Chen | 21 | 50.00% | 6
+3 | P008 | He Tao | 13 | 50.00% | 6
+4 | P002 | Lin Hao | 18 | 33.33% | 6
+5 | P005 | Liu Yan | 20 | 50.00% | 6
+6 | P012 | Ma Jun | 14 | 50.00% | 6
+7 | P006 | Sun Jie | 17 | 50.00% | 6
+8 | P010 | Tang Rui | 16 | 50.00% | 6
+9 | P003 | Wang Lei | 22 | 33.33% | 6
+10 | P007 | Xu Feng | 19 | 50.00% | 6
+11 | P004 | Zhao Ming | 15 | 33.33% | 6
+12 | P011 | Zhou Ning | 23 | 50.00% | 6
+
+
+Team Leaderboard Report
+
+Ranking by Average Level
+Rank | Team ID | Team Name | Average Level | Win Rate | Match Count
+1 | T003 | Tiger Force | 18.50 | 50.00% | 6
+2 | T002 | Phoenix Guard | 17.25 | 50.00% | 6
+3 | T001 | Dragon Squad | 16.75 | 33.33% | 6
+
+Ranking by Win Rate
+Rank | Team ID | Team Name | Average Level | Win Rate | Match Count
+1 | T002 | Phoenix Guard | 17.25 | 50.00% | 6
+2 | T003 | Tiger Force | 18.50 | 50.00% | 6
+3 | T001 | Dragon Squad | 16.75 | 33.33% | 6
+
+Ranking by Match Count
+Rank | Team ID | Team Name | Average Level | Win Rate | Match Count
+1 | T001 | Dragon Squad | 16.75 | 33.33% | 6
+2 | T002 | Phoenix Guard | 17.25 | 50.00% | 6
+3 | T003 | Tiger Force | 18.50 | 50.00% | 6
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+`LeaderboardService` successfully generated player and team leaderboard reports.
+
+The player leaderboard supports ranking by level, win rate, and match count.
+
+The team leaderboard supports ranking by average level, win rate, and match count.
+
+The tie handling rule is alphabetical order by player or team name when the ranking value is the same.
+
+The leaderboard logic is inside `LeaderboardService`, not directly inside `Main.java`.
+
+The temporary `Main.java` file was only used to test this feature. The final `Main.java` will be changed into a console menu controller later.
+

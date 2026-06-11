@@ -791,3 +791,103 @@ I manually tested:
 * failed login with a wrong password
 
 The output matched the expected login behavior.
+
+---
+
+## Prompt 12
+
+**Time:** 2026-06-11 10:53
+**Tool/Model:** Codex
+**Agent Role:** Implementation Agent
+**Related Commit:** 545c56d [AI-Implementation] implement ManagementService admin data management
+
+### My Prompt
+
+You are my Implementation Agent.
+
+Please only implement `src/service/ManagementService.java`.
+
+Goal:
+Implement basic Admin data management functions.
+
+Background:
+I have already implemented `AuthenticationService`. Only Admin users should be allowed to use management functions.
+
+Requirements:
+
+* Use the existing `GameDataManager`.
+* Use the existing `AuthenticationService`.
+* Use the existing `Player`, `Hero`, `Equipment`, `Team`, and `MatchRecord` classes.
+* Do not implement the final menu yet.
+* Do not implement file I/O yet.
+* Do not rewrite the whole project.
+* Do not put management logic directly into `Main.java`.
+
+Access rule:
+
+* Management methods should only work if `AuthenticationService.isAdmin()` returns true.
+* If the current user is not an Admin, return false or a beginner-friendly message.
+
+Please provide basic methods:
+
+* `addPlayer(Player player)`
+* `deletePlayerById(String playerId)`
+* `addHero(Hero hero)`
+* `deleteHeroByName(String heroName)`
+* `addEquipment(Equipment equipment)`
+* `deleteEquipmentById(String equipmentId)`
+* `addTeam(Team team)`
+* `deleteTeamById(String teamId)`
+* `addMatchRecord(MatchRecord matchRecord)`
+* `deleteMatchRecordById(String matchId)`
+
+Rules:
+
+* Do not add duplicate IDs.
+* If the target item does not exist, return false.
+* If the current user is not Admin, return false.
+* Keep the code beginner-friendly.
+* Use helper methods if needed.
+* Do not make large changes to model classes unless absolutely necessary.
+
+Please also provide a simple message method:
+
+* `getLastMessage()`
+
+Explain:
+
+1. What files you changed.
+2. How Admin permission is checked.
+3. How duplicate IDs and missing records are handled.
+
+### AI Response Summary
+
+Codex implemented `ManagementService.java`.
+
+It added basic add and delete methods for `Player`, `Hero`, `Equipment`, `Team`, and `MatchRecord`.
+
+It added Admin-only access checks using `AuthenticationService.isAdmin()`.
+
+It added `getLastMessage()` to provide beginner-friendly success or failure messages.
+
+Codex handled duplicate IDs by rejecting add operations when an ID already exists.
+
+Codex handled missing records by returning `false` and setting a clear message such as `Player not found`.
+
+Codex did not modify the final menu, file I/O, model classes, or other unrelated services.
+
+### My Decision
+
+I accepted this implementation because Admin data management is a required coursework feature.
+
+I compiled the project myself after Codex finished.
+
+I manually tested:
+
+* deleting a player without login
+* deleting a player as a Player user
+* deleting a player as an Admin user
+
+The first two tests correctly returned `false` with `Access denied. Admin only.`
+
+The Admin test returned `true`, deleted the player successfully, and reduced the player count from 12 to 11.

@@ -1083,3 +1083,160 @@ The dataset was updated because the earlier version had 12 players, 3 teams with
 The updated version satisfies the coursework minimum dataset requirements.
 
 Only DataInitializer.java was changed. No service logic, menu code, model classes, file I/O, or database code was changed.
+
+---
+
+## Test 13: File Storage Menu Integration
+
+### Function Tested
+
+Final `Main.java` menu integration for `FileStorageService`.
+
+### Input
+
+Run the program using:
+
+```powershell
+java -cp out Main
+```
+
+Tested menu flow:
+
+```text
+9  -> File Storage
+1  -> Save system summary
+
+9  -> File Storage
+2  -> Save players to CSV
+
+9  -> File Storage
+3  -> Load players from CSV
+
+11 -> Exit
+```
+
+### Expected Output
+
+The program should:
+
+* display the final main menu
+* open the File Storage submenu
+* save the system summary successfully
+* save player data to CSV successfully
+* load player data from CSV without crashing
+* skip duplicate player IDs when loading the same CSV file
+* return to the main menu after each operation
+* exit successfully when option `11` is selected
+
+### Actual Output
+
+The program displayed:
+
+```text
+Honor of Kings Information Management System
+Current user: Not logged in
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+Choose an option: 9
+
+File Storage
+1. Save system summary
+2. Save players to CSV
+3. Load players from CSV
+4. Back to main menu
+Choose an option: 1
+System summary saved successfully.
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: Not logged in
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+Choose an option: 9
+
+File Storage
+1. Save system summary
+2. Save players to CSV
+3. Load players from CSV
+4. Back to main menu
+Choose an option: 2
+Players saved successfully. Exported 15 players.
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: Not logged in
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+Choose an option: 9
+
+File Storage
+1. Save system summary
+2. Save players to CSV
+3. Load players from CSV
+4. Back to main menu
+Choose an option: 3
+Loaded 0 players from CSV. Skipped 15 rows.
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: Not logged in
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+Choose an option: 11
+Goodbye.
+```
+
+### Result
+
+Pass.
+
+### Notes
+
+The final menu successfully integrates `FileStorageService`.
+
+The File Storage submenu can save a system summary, save players to CSV, and load players from CSV.
+
+Loading the same CSV file back into the current in-memory data skipped 15 duplicate player rows. This is expected because the 15 players already existed in `GameDataManager`.
+
+`Main.java` only handles menu flow, user input, and printed messages. The file reading and writing logic remains inside `FileStorageService`.
+
+The generated files are stored in the `data` folder.

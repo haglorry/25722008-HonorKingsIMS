@@ -52,7 +52,7 @@ public class GameDataManager {
     }
 
     public boolean addPlayer(Player player) {
-        if (player == null || findPlayerById(player.getId()) != null) {
+        if (player == null || isEmpty(player.getId()) || findPlayerById(player.getId()) != null) {
             return false;
         }
 
@@ -61,7 +61,7 @@ public class GameDataManager {
     }
 
     public boolean addHero(Hero hero) {
-        if (hero == null || isHeroIdUsed(hero.getId())) {
+        if (hero == null || isEmpty(hero.getId()) || isHeroIdUsed(hero.getId())) {
             return false;
         }
 
@@ -70,7 +70,7 @@ public class GameDataManager {
     }
 
     public boolean addEquipment(Equipment newEquipment) {
-        if (newEquipment == null || findEquipmentById(newEquipment.getId()) != null) {
+        if (newEquipment == null || isEmpty(newEquipment.getId()) || findEquipmentById(newEquipment.getId()) != null) {
             return false;
         }
 
@@ -79,7 +79,7 @@ public class GameDataManager {
     }
 
     public boolean addTeam(Team team) {
-        if (team == null || findTeamById(team.getId()) != null) {
+        if (team == null || isEmpty(team.getId()) || findTeamById(team.getId()) != null) {
             return false;
         }
 
@@ -88,7 +88,7 @@ public class GameDataManager {
     }
 
     public boolean addMatchRecord(MatchRecord matchRecord) {
-        if (matchRecord == null || isMatchRecordIdUsed(matchRecord.getId())) {
+        if (matchRecord == null || isEmpty(matchRecord.getId()) || isMatchRecordIdUsed(matchRecord.getId())) {
             return false;
         }
 
@@ -97,8 +97,12 @@ public class GameDataManager {
     }
 
     public Player findPlayerById(String id) {
+        if (players == null || isEmpty(id)) {
+            return null;
+        }
+
         for (Player player : players) {
-            if (isSameText(player.getId(), id)) {
+            if (player != null && isSameText(player.getId(), id)) {
                 return player;
             }
         }
@@ -107,8 +111,12 @@ public class GameDataManager {
     }
 
     public Player findPlayerByName(String name) {
+        if (players == null || isEmpty(name)) {
+            return null;
+        }
+
         for (Player player : players) {
-            if (isSameText(player.getName(), name)) {
+            if (player != null && isSameText(player.getName(), name)) {
                 return player;
             }
         }
@@ -117,8 +125,12 @@ public class GameDataManager {
     }
 
     public Team findTeamById(String id) {
+        if (teams == null || isEmpty(id)) {
+            return null;
+        }
+
         for (Team team : teams) {
-            if (isSameText(team.getId(), id)) {
+            if (team != null && isSameText(team.getId(), id)) {
                 return team;
             }
         }
@@ -127,8 +139,12 @@ public class GameDataManager {
     }
 
     public Team findTeamByName(String name) {
+        if (teams == null || isEmpty(name)) {
+            return null;
+        }
+
         for (Team team : teams) {
-            if (isSameText(team.getName(), name)) {
+            if (team != null && isSameText(team.getName(), name)) {
                 return team;
             }
         }
@@ -137,8 +153,12 @@ public class GameDataManager {
     }
 
     public Hero findHeroByName(String name) {
+        if (heroes == null || isEmpty(name)) {
+            return null;
+        }
+
         for (Hero hero : heroes) {
-            if (isSameText(hero.getName(), name)) {
+            if (hero != null && isSameText(hero.getName(), name)) {
                 return hero;
             }
         }
@@ -147,8 +167,12 @@ public class GameDataManager {
     }
 
     public Equipment findEquipmentById(String id) {
+        if (equipment == null || isEmpty(id)) {
+            return null;
+        }
+
         for (Equipment item : equipment) {
-            if (isSameText(item.getId(), id)) {
+            if (item != null && isSameText(item.getId(), id)) {
                 return item;
             }
         }
@@ -157,8 +181,12 @@ public class GameDataManager {
     }
 
     private boolean isHeroIdUsed(String id) {
+        if (heroes == null || isEmpty(id)) {
+            return false;
+        }
+
         for (Hero hero : heroes) {
-            if (isSameText(hero.getId(), id)) {
+            if (hero != null && isSameText(hero.getId(), id)) {
                 return true;
             }
         }
@@ -167,8 +195,12 @@ public class GameDataManager {
     }
 
     private boolean isMatchRecordIdUsed(String id) {
+        if (matchRecords == null || isEmpty(id)) {
+            return false;
+        }
+
         for (MatchRecord matchRecord : matchRecords) {
-            if (isSameText(matchRecord.getId(), id)) {
+            if (matchRecord != null && isSameText(matchRecord.getId(), id)) {
                 return true;
             }
         }
@@ -181,6 +213,10 @@ public class GameDataManager {
             return false;
         }
 
-        return firstText.equalsIgnoreCase(secondText);
+        return firstText.trim().equalsIgnoreCase(secondText.trim());
+    }
+
+    private boolean isEmpty(String text) {
+        return text == null || text.trim().isEmpty();
     }
 }

@@ -5,6 +5,7 @@ import model.Hero;
 import model.MatchRecord;
 import model.Player;
 import model.Team;
+import model.Admin;
 
 public class ManagementService {
     private GameDataManager manager;
@@ -43,6 +44,11 @@ public class ManagementService {
 
         if (manager.findPlayerById(player.getId()) != null) {
             lastMessage = "Add failed. Player ID already exists.";
+            return false;
+        }
+
+        if (isUsernameUsed(player.getUsername())) {
+            lastMessage = "Username already exists.";
             return false;
         }
 
@@ -276,6 +282,38 @@ public class ManagementService {
         }
 
         return null;
+    }
+
+    private boolean isUsernameUsed(String username) {
+        if (manager == null || isEmpty(username)) {
+            return false;
+        }
+
+        if (manager.getPlayers() != null) {
+            for (Player existingPlayer : manager.getPlayers()) {
+                if (existingPlayer != null && isSameText(existingPlayer.getUsername(), username)) {
+                    return true;
+                }
+            }
+        }
+
+        if (manager.getAdmins() != null) {
+            for (Admin admin : manager.getAdmins()) {
+                if (admin != null && isSameText(admin.getUsername(), username)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private boolean isSameText(String firstText, String secondText) {
+        if (firstText == null || secondText == null) {
+            return false;
+        }
+
+        return firstText.trim().equalsIgnoreCase(secondText.trim());
     }
 
     private boolean isEmpty(String text) {

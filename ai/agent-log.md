@@ -49,18 +49,37 @@ Related commits:
 
 Main contribution:
 Manual testing found an `IndexOutOfBoundsException` in `DataInitializer`.
+Additional review:
+The Testing / Reviewer Agent reviewed the final project for OOP design, runtime risks, invalid input handling, duplicate ID handling, Admin-only management, and whether the project matched the coursework requirements.
+
+The reviewer found no high severity issues blocking submission.
+
+Medium severity issues included:
+
+* `GameDataManager` needed stronger null and blank ID checks.
+* Some find methods should guard against null list elements.
+* Delete operations are shallow and may leave related references in teams or match records.
+* Username uniqueness should be enforced or documented.
+
+Low severity issues included:
+
+* some report methods use reflection
+* `Main.java` is long but still works as a controller
+* `GameDataManager` exposes mutable lists
+* console input does not handle unexpected EOF
 
 Human decision:
-I checked the stack trace and found that Codex used equipment index 20.
+I accepted the review and decided to fix small runtime-risk issues, such as validation and null checks.
 
-Because there were 20 equipment items, the valid indexes were 0 to 19.
-
-I fixed the invalid indexes manually and ran `Main.java` again to confirm that the data loaded successfully.
+I decided to document larger design limitations, such as shallow deletes, in-memory storage, plain-text passwords, and mutable lists, instead of over-engineering the project before submission.
 
 Related commits:
-- ac8672b [Fix] fix equipment index out of bounds in DataInitializer
-- 3ae47c2 [Test] record initial data loading test
-- 641ac02 [Test] record PlayerService lookup tests
+
+* ac8672b [Fix] fix equipment index out of bounds in DataInitializer
+* 3ae47c2 [Test] record initial data loading test
+* 641ac02 [Test] record PlayerService lookup tests
+* not yet
+
 
 
 ## Architect Agent

@@ -1145,3 +1145,80 @@ I accepted this final architecture review.
 I will document these limitations in `README.md` and `reflection.md`.
 
 I will not make large design changes at this stage because the current design is appropriate for beginner Java OOP coursework and the main required features are already implemented.
+
+
+---
+
+## Prompt 16
+
+**Time:** 2026-06-10 14:00
+**Tool/Model:** Codex
+**Agent Role:** Testing / Reviewer Agent
+**Related Commit:** not committed yet
+
+### My Prompt
+
+You are my Testing / Reviewer Agent.
+
+Please review my Java coursework project for:
+
+* OOP design problems
+* too much business logic in Main.java
+* missing null checks
+* invalid input handling
+* duplicate ID handling
+* possible runtime crashes
+* whether all required features are implemented
+* whether Admin-only management is protected
+* whether the project can be explained by a beginner student
+
+Do not rewrite the project.
+Do not make code changes automatically.
+
+Give me:
+
+1. High severity issues
+2. Medium severity issues
+3. Low severity issues
+4. Minimal fixes
+5. Things that should be documented as limitations rather than fixed now
+
+### AI Response Summary
+
+The Testing / Reviewer Agent reviewed the final Java project and made no code changes.
+
+It found no high severity issues that would block submission in the normal happy path.
+
+It found several medium severity issues:
+
+* `GameDataManager` accepts invalid objects too easily because add methods do not fully reject blank or null IDs.
+* Some find methods assume list elements are non-null.
+* Delete operations do not cascade, so deleting a player or team may leave stale references in teams or match records.
+* Username uniqueness is not fully enforced, which could make authentication ambiguous if duplicate usernames are added later.
+
+It also found several low severity issues:
+
+* Some services use reflection for optional report fields, which is more advanced than the rest of the project.
+* `Main.java` is fairly long but still behaves like a controller.
+* `GameDataManager` exposes mutable `ArrayList` objects directly.
+* Console input is not guarded against unexpected EOF or closed input streams.
+
+The reviewer suggested minimal fixes:
+
+* Add null and blank ID checks in `GameDataManager` add methods.
+* Guard against null elements in find loops.
+* Decide whether usernames must be unique and document or enforce that rule.
+* Document shallow deletes as a known limitation.
+* Keep reflection as a documented limitation if not fixed.
+
+### My Decision
+
+I accepted this review.
+
+I will fix the smaller runtime-risk issues, especially null or blank ID checks and safer find loops.
+
+I will also enforce or document username uniqueness for future added players.
+
+I will document shallow delete operations, in-memory data, plain-text passwords, mutable lists, and missing true hero picks as known limitations.
+
+I will not make large structural changes at this stage because the reviewer found no high severity issue and the current project is appropriate for beginner Java coursework.

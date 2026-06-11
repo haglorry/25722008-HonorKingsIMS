@@ -62,26 +62,45 @@ Related commits:
 - 3ae47c2 [Test] record initial data loading test
 - 641ac02 [Test] record PlayerService lookup tests
 
+
 ## Architect Agent
 
 Main contribution:
-The Architect Agent reviewed my current project structure before I implemented more service features.
+The Architect Agent reviewed the project structure before service implementation and later reviewed the final menu and service architecture before submission.
 
-It confirmed that the current order was reasonable:
-model classes -> DataInitializer -> GameDataManager -> service classes -> Main menu.
+In the first review, the Architect Agent confirmed that the order `model classes -> DataInitializer -> GameDataManager -> service classes -> Main menu` was reasonable.
 
-It suggested implementing PlayerService next because player lookup is one of the simplest required features and GameDataManager already provides player find methods.
+It suggested implementing `PlayerService` next because player lookup was one of the simplest required features and `GameDataManager` already provided player find methods.
 
-It also suggested that feature logic should not be placed directly in Main.java.
+It also suggested that feature logic should not be placed directly in `Main.java`.
+
+In the final architecture review, the Architect Agent confirmed that the project uses a clear layered structure:
+
+* model classes store entity data
+* service classes contain business logic
+* `DataInitializer` creates sample data
+* `GameDataManager` stores shared in-memory data
+* `Main.java` acts as the console menu controller
+
+It also confirmed that the required features are covered by the service classes and that Admin access is checked both in `Main.java` and `ManagementService`.
 
 Human decision:
-I accepted the advice to implement PlayerService next.
+I accepted the advice to keep `Main.java` as a menu controller only.
 
-I decided to keep Main.java as a menu controller only. Search, report, ranking, authentication, and data management logic will be placed in service classes.
+I decided to place search, report, ranking, authentication, and data management logic inside service classes.
 
-I also decided to define model rules later for features such as login, equipment statistics, and leaderboard before implementing them.
+After the final architecture review, I decided to document known limitations instead of over-engineering the project.
+
+Known limitations to document:
+
+* data is stored in memory only
+* passwords are stored as plain text for coursework simplicity
+* delete operations are shallow and may not clean all related references
+* `GameDataManager` returns mutable lists
+* `Main.java` uses static service fields, which is acceptable for this small console project but not ideal for a larger system
 
 Related commits:
 
-- 4d179d2 [AI-Architect] review project structure before service implementation
-- e1bc099 [Human] change plan after architect review
+* 4d179d2 [AI-Architect] review project structure before service implementation
+* e1bc099 [Human] change plan after architect review
+* 54f657 [AI-Architect] review final menu and service architecture

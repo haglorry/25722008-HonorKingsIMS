@@ -1,4 +1,365 @@
 # Test Cases
+The first is the final test, and after that is the test for each service feature.
+## Test: final version 
+(base) PS C:\BJTU\Java\coursework\HonorKingsIMS> javac -encoding UTF-8 -d out src\Main.java src\model\*.java src\util\*.java src\service\*.java
+(base) PS C:\BJTU\Java\coursework\HonorKingsIMS> java -cp out Main
+
+Honor of Kings Information Management System
+Current user: Not logged in
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 1
+    Username: admin
+    Password: admin123
+    Login successful. Welcome, System Admin (ADMIN).
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: System Admin (ADMIN)
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 2
+
+Player Lookup
+1. Search by player ID
+2. Search by player name
+   Choose an option: 2
+   Player name: Diao Chan
+
+Player not found.
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: System Admin (ADMIN)
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 4
+    Hero name: Diao chan
+
+Hero Report
+ID: H002
+Name: Diao Chan
+Type: MAGE
+Base stats:
+- Attack: 90
+- Defense: 40
+  Compatible equipment:
+- E004 - Magic Staff (MAGIC, price: 450)
+- E005 - Arcane Wand (MAGIC, price: 680)
+- E010 - Jungle Knife (JUNGLE, price: 350)
+- E014 - Ice Scepter (MAGIC, price: 840)
+  Players who own this hero:
+- P002 - Lin Hao (level: 18)
+- P012 - Ma Jun (level: 14)
+
+
+Press Enter to return to the menu...5
+
+Honor of Kings Information Management System
+Current user: System Admin (ADMIN)
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 5
+
+Equipment Statistics Report
+Equipment list ranked by usage count:
+- ID: E002, Name: Battle Axe, Type: ATTACK, Price: 400, Usage count: 6
+- ID: E003, Name: Hunter Bow, Type: ATTACK, Price: 520, Usage count: 6
+- ID: E001, Name: Iron Sword, Type: ATTACK, Price: 250, Usage count: 6
+- ID: E018, Name: Phantom Dagger, Type: ATTACK, Price: 650, Usage count: 6
+- ID: E007, Name: Guardian Armor, Type: DEFENSE, Price: 720, Usage count: 4
+- ID: E010, Name: Jungle Knife, Type: JUNGLE, Price: 350, Usage count: 4
+- ID: E017, Name: Sun Amulet, Type: SUPPORT, Price: 460, Usage count: 4
+- ID: E020, Name: Wind Treads, Type: MOVEMENT, Price: 380, Usage count: 4
+- ID: E011, Name: Healing Pendant, Type: SUPPORT, Price: 280, Usage count: 3
+- ID: E019, Name: Stone Plate, Type: DEFENSE, Price: 950, Usage count: 3
+- ID: E008, Name: Swift Boots, Type: MOVEMENT, Price: 300, Usage count: 3
+- ID: E005, Name: Arcane Wand, Type: MAGIC, Price: 680, Usage count: 2
+- ID: E014, Name: Ice Scepter, Type: MAGIC, Price: 840, Usage count: 2
+- ID: E004, Name: Magic Staff, Type: MAGIC, Price: 450, Usage count: 2
+- ID: E009, Name: Mystic Boots, Type: MOVEMENT, Price: 320, Usage count: 2
+- ID: E016, Name: Nature Cloak, Type: DEFENSE, Price: 780, Usage count: 2
+- ID: E006, Name: Steel Shield, Type: DEFENSE, Price: 500, Usage count: 2
+- ID: E012, Name: Thunder Blade, Type: ATTACK, Price: 800, Usage count: 2
+- ID: E015, Name: Blood Spear, Type: ATTACK, Price: 900, Usage count: 1
+- ID: E013, Name: Fire Tome, Type: MAGIC, Price: 760, Usage count: 0
+
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: System Admin (ADMIN)
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 6
+
+Match History
+1. Search by player ID
+2. Search by team ID
+   Choose an option:
+
+Invalid option.
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: System Admin (ADMIN)
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 7
+
+Player Leaderboard Report
+
+Ranking by Level
+Rank | Player ID | Player Name | Level | Win Rate | Match Count
+1 | P011 | Zhou Ning | 23 | 50.00% | 6
+2 | P003 | Wang Lei | 22 | 33.33% | 6
+3 | P009 | Guo Chen | 21 | 50.00% | 6
+4 | P005 | Liu Yan | 20 | 50.00% | 6
+5 | P015 | Song Yi | 19 | 50.00% | 6
+6 | P007 | Xu Feng | 19 | 50.00% | 6
+7 | P002 | Lin Hao | 18 | 33.33% | 6
+8 | P014 | Fang Kai | 17 | 50.00% | 6
+9 | P006 | Sun Jie | 17 | 50.00% | 6
+10 | P010 | Tang Rui | 16 | 50.00% | 6
+11 | P004 | Zhao Ming | 15 | 33.33% | 6
+12 | P012 | Ma Jun | 14 | 50.00% | 6
+13 | P008 | He Tao | 13 | 50.00% | 6
+14 | P001 | Chen Yu | 12 | 33.33% | 6
+15 | P013 | Qin Yue | 11 | 33.33% | 6
+
+Ranking by Win Rate
+Rank | Player ID | Player Name | Level | Win Rate | Match Count
+1 | P014 | Fang Kai | 17 | 50.00% | 6
+2 | P009 | Guo Chen | 21 | 50.00% | 6
+3 | P008 | He Tao | 13 | 50.00% | 6
+4 | P005 | Liu Yan | 20 | 50.00% | 6
+5 | P012 | Ma Jun | 14 | 50.00% | 6
+6 | P015 | Song Yi | 19 | 50.00% | 6
+7 | P006 | Sun Jie | 17 | 50.00% | 6
+8 | P010 | Tang Rui | 16 | 50.00% | 6
+9 | P007 | Xu Feng | 19 | 50.00% | 6
+10 | P011 | Zhou Ning | 23 | 50.00% | 6
+11 | P001 | Chen Yu | 12 | 33.33% | 6
+12 | P002 | Lin Hao | 18 | 33.33% | 6
+13 | P013 | Qin Yue | 11 | 33.33% | 6
+14 | P003 | Wang Lei | 22 | 33.33% | 6
+15 | P004 | Zhao Ming | 15 | 33.33% | 6
+
+Ranking by Match Count
+Rank | Player ID | Player Name | Level | Win Rate | Match Count
+1 | P001 | Chen Yu | 12 | 33.33% | 6
+2 | P014 | Fang Kai | 17 | 50.00% | 6
+3 | P009 | Guo Chen | 21 | 50.00% | 6
+4 | P008 | He Tao | 13 | 50.00% | 6
+5 | P002 | Lin Hao | 18 | 33.33% | 6
+6 | P005 | Liu Yan | 20 | 50.00% | 6
+7 | P012 | Ma Jun | 14 | 50.00% | 6
+8 | P013 | Qin Yue | 11 | 33.33% | 6
+9 | P015 | Song Yi | 19 | 50.00% | 6
+10 | P006 | Sun Jie | 17 | 50.00% | 6
+11 | P010 | Tang Rui | 16 | 50.00% | 6
+12 | P003 | Wang Lei | 22 | 33.33% | 6
+13 | P007 | Xu Feng | 19 | 50.00% | 6
+14 | P004 | Zhao Ming | 15 | 33.33% | 6
+15 | P011 | Zhou Ning | 23 | 50.00% | 6
+
+
+Team Leaderboard Report
+
+Ranking by Average Level
+Rank | Team ID | Team Name | Average Level | Win Rate | Match Count
+1 | T003 | Tiger Force | 18.60 | 50.00% | 6
+2 | T002 | Phoenix Guard | 17.20 | 50.00% | 6
+3 | T001 | Dragon Squad | 15.60 | 33.33% | 6
+
+Ranking by Win Rate
+Rank | Team ID | Team Name | Average Level | Win Rate | Match Count
+1 | T002 | Phoenix Guard | 17.20 | 50.00% | 6
+2 | T003 | Tiger Force | 18.60 | 50.00% | 6
+3 | T001 | Dragon Squad | 15.60 | 33.33% | 6
+
+Ranking by Match Count
+Rank | Team ID | Team Name | Average Level | Win Rate | Match Count
+1 | T001 | Dragon Squad | 15.60 | 33.33% | 6
+2 | T002 | Phoenix Guard | 17.20 | 50.00% | 6
+3 | T003 | Tiger Force | 18.60 | 50.00% | 6
+
+
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: System Admin (ADMIN)
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 8
+
+Admin Data Management
+1. Manage Players
+2. Manage Heroes
+3. Manage Equipment
+4. Manage Teams
+5. Manage Match Records
+6. Back to Main Menu
+   Choose an option: 1
+
+Player Management
+1. Add
+2. Delete
+3. Update
+4. Back
+   Choose an option: 1
+   Player ID: 12001
+   Name: Tom
+   Level: 12
+   Username (optional): smoggy
+   Password (optional): 1234
+   Player added successfully.
+
+Press Enter to return to the menu...
+
+Player Management
+1. Add
+2. Delete
+3. Update
+4. Back
+   Choose an option: 4
+
+Admin Data Management
+1. Manage Players
+2. Manage Heroes
+3. Manage Equipment
+4. Manage Teams
+5. Manage Match Records
+6. Back to Main Menu
+   Choose an option: 6
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: System Admin (ADMIN)
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 9
+
+File Storage
+1. Save system summary
+2. Save players to CSV
+3. Load players from CSV
+4. Back to main menu
+   Choose an option: 2
+   Players saved successfully. Exported 16 players.
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: System Admin (ADMIN)
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 10
+    Logged out successfully.
+
+Press Enter to return to the menu...
+
+Honor of Kings Information Management System
+Current user: Not logged in
+1. Login
+2. Player Lookup
+3. Team Overview
+4. Hero Details
+5. Equipment Statistics
+6. Match History
+7. Leaderboard
+8. Admin Data Management
+9. File Storage
+10. Logout
+11. Exit
+    Choose an option: 11
+    Goodbye.
 
 ## Test 01: Initial Data Loading
 

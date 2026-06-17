@@ -93,6 +93,10 @@ Current user: Not logged in
 10. Logout
 11. Exit
 ```
+```test
+If you want to test the function of admin management, you can use "admmin" as a username, and the password is "admin123", 
+then, you can change the data, add, delete and update.
+```
 
 ### 2.4 File Storage Output
 

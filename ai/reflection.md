@@ -40,7 +40,11 @@ What makes it hard is that how to make a clear and accurate instruction. But now
 What's more, another hard issue is the safety and reliability, but if you can understand and check for wrong, it will de addressed. Whatever, checking is easies than programming manually i think.
 
 9. Which parts of the final project were mainly written by you?
-Planning, completing plan document. Some test main functions.
+I analyze the requirement myself and come uo with the main idea of the whole project.
+I design the menu and set the database for initialization.
+I also make the plan and decide the project order. I also test each part of the service.
+I check the code given by AI, rewrite the wrong data or name mismatch.
+
 
 
 10. Which parts were mainly generated or heavily assisted by AI?
